@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playwright — Complete Revision Hub</title>
+<style>
+:root{
+  --bg:#0b1020; --panel:#121a2f; --panel2:#18233d; --text:#edf3ff;
+  --muted:#9eabc5; --accent:#39d0c0; --accent2:#6ea8ff; --warn:#ffc857;
+  --danger:#ff7181; --border:#293754; --code:#0a0f1c; --shadow:0 12px 35px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(135deg,#090e1b,#0d1427 55%,#101a31);color:var(--text);
+font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(9,14,27,.92);backdrop-filter:blur(12px);
+border-bottom:1px solid var(--border)}
+.topbar{max-width:1500px;margin:auto;padding:18px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:var(--accent);
+display:grid;place-items:center;color:#061018;font-weight:900}.brand h1{font-size:20px;margin:0}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;align-items:center}.btn{border:1px solid var(--border);background:var(--panel);color:var(--text);
+padding:9px 13px;border-radius:9px;cursor:pointer}.btn:hover{border-color:var(--accent)}
+.layout{max-width:1500px;margin:auto;display:grid;grid-template-columns:270px 1fr;gap:24px;padding:24px}
+.sidebar{position:sticky;top:88px;height:calc(100vh - 112px);overflow:auto;padding-right:4px}
+.sidebar h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:10px 0}
+.nav a{display:block;padding:8px 11px;border-radius:8px;color:#cbd5ea;font-size:13px}
+.nav a:hover{background:var(--panel2);color:white}
+main{min-width:0}
+.hero{background:linear-gradient(135deg,#152541,#102c38);border:1px solid #2a5360;border-radius:18px;padding:34px;
+box-shadow:var(--shadow);margin-bottom:22px}
+.kicker{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hero h2{font-size:clamp(30px,4vw,52px);line-height:1.05;margin:10px 0 14px}
+.hero p{max-width:850px;color:#c5d0e4;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:rgba(57,208,192,.12);border:1px solid rgba(57,208,192,.28);
+color:#b9fff6;padding:5px 9px;border-radius:999px;font-size:12px}
+.searchbar{display:flex;gap:10px;margin:18px 0}.searchbar input{width:100%;background:var(--panel);border:1px solid var(--border);
+color:white;padding:13px 15px;border-radius:10px;outline:none}.searchbar input:focus{border-color:var(--accent)}
+.section{margin:24px 0;scroll-margin-top:105px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.section h2{font-size:27px;margin:0}.section-sub{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:rgba(18,26,47,.88);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:17px}.card p,.card li{color:#c1cce0;font-size:14px}
+.card ul{margin:8px 0 0;padding-left:20px}
+.full{grid-column:1/-1}
+.callout{border-left:4px solid var(--accent);background:rgba(57,208,192,.08);padding:14px 16px;border-radius:8px;margin:12px 0}
+.warn{border-left-color:var(--warn);background:rgba(255,200,87,.08)}
+.danger{border-left-color:var(--danger);background:rgba(255,113,129,.08)}
+.code{background:var(--code);border:1px solid #27334b;border-radius:10px;padding:14px;overflow:auto;margin-top:10px}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;color:#d8e7ff;font:13px/1.55 "SFMono-Regular",Consolas,monospace}
+.inline{font-family:Consolas,monospace;background:#0b1325;border:1px solid #25324a;padding:2px 5px;border-radius:5px;color:#bdeee8}
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:650px;background:var(--panel)}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--border);font-size:13px}
+th{background:#192640;color:#b8fff7}.muted{color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.step{background:#182741;border:1px solid #2d4164;
+padding:9px 12px;border-radius:9px;font-weight:700;font-size:13px}.arrow{color:var(--accent);font-weight:900}
+.flash{background:linear-gradient(90deg,rgba(57,208,192,.13),rgba(110,168,255,.08));border:1px solid #2b5a63;
+padding:16px;border-radius:12px}
+details{background:var(--panel);border:1px solid var(--border);border-radius:12px;margin:9px 0;overflow:hidden}
+summary{cursor:pointer;padding:13px 15px;font-weight:750;background:#151f35}
+details .inside{padding:14px}
+.q{counter-increment:q;margin:8px 0;padding:12px 14px;background:#10182a;border:1px solid #26344f;border-radius:9px}
+.q strong{color:#fff}
+.badge{font-size:10px;padding:3px 7px;border-radius:999px;border:1px solid #3a4a68;color:#aebbd2;margin-left:6px}
+.priority{border-color:rgba(255,200,87,.5);color:#ffd87a}
+footer{padding:40px 0 20px;color:var(--muted);font-size:12px;text-align:center}
+.hidden{display:none!important}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;height:auto;display:none}.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+@media(max-width:650px){.layout{padding:14px}.topbar{padding:13px 14px}.actions .btn.secondary{display:none}.hero{padding:24px}.hero h2{font-size:34px}.section h2{font-size:23px}.card{padding:15px}th,td{font-size:12px}}
+@media print{header,.sidebar,.searchbar,.actions{display:none!important}.layout{display:block;padding:0}.hero,.card{box-shadow:none;break-inside:avoid}.section{page-break-inside:auto}body{background:white;color:#111}.card,table{color:#111;background:white}.card p,.card li,.muted{color:#333}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand"><div class="logo">PW</div><div><h1>Playwright Complete Revision</h1><p>Course-based revision hub • controls → automation → framework → reporting</p></div></div>
+    <div class="actions"><button class="btn secondary" onclick="expandAll()">Expand all</button><button class="btn" onclick="window.print()">Print / PDF</button></div>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <h3>Revision map</h3>
+  <nav class="nav">
+    <a href="#mental">01. Core mental model</a>
+    <a href="#locators">02. Locators</a>
+    <a href="#assertions">03. Assertions</a>
+    <a href="#controls">04. UI controls</a>
+    <a href="#dynamic">05. Dynamic UI</a>
+    <a href="#mouse">06. Mouse & keyboard</a>
+    <a href="#date">07. Date pickers</a>
+    <a href="#drag">08. Drag & slider</a>
+    <a href="#frames">09. Frames</a>
+    <a href="#pages">10. Tabs / pages</a>
+    <a href="#files">11. File upload/download</a>
+    <a href="#hooks">12. Hooks</a>
+    <a href="#groups">13. Groups & tags</a>
+    <a href="#execution">14. Execution</a>
+    <a href="#reports">15. Reports</a>
+    <a href="#flaky">16. Flaky tests</a>
+    <a href="#orange">17. OrangeHRM project</a>
+    <a href="#mistakes">18. Your actual mistakes</a>
+    <a href="#interview">19. Interview quick-fire</a>
+  </nav>
+</aside>
+
+<main>
+<section class="hero">
+  <div class="kicker">Playwright • Final revision</div>
+  <h2>From “I know commands” to “I know how to test.”</h2>
+  <p>This page consolidates the Playwright material you uploaded and the practical patterns you worked through: locators, assertions, controls, dynamic elements, frames, tabs, files, hooks, groups, execution, reports, flaky tests, retries, and your OrangeHRM project.</p>
+  <div class="chips">
+    <span class="chip">LOCATE → ACTION → VERIFY</span><span class="chip">Web-first assertions</span><span class="chip">test.describe()</span>
+    <span class="chip">Hooks</span><span class="chip">Frames</span><span class="chip">Pages / tabs</span><span class="chip">Upload / download</span>
+    <span class="chip">Reports</span><span class="chip">Flaky tests</span>
+  </div>
+</section>
+
+<div class="searchbar"><input id="search" placeholder="Search this revision page… e.g. nth, frameLocator, retries, selectOption" oninput="filterPage()"></div>
+
+<section class="section" id="mental">
+<div class="section-head"><div><h2>01. Core mental model</h2><div class="section-sub">The foundation behind almost every UI test</div></div></div>
+<div class="grid">
+<div class="card"><h3>LOCATE → ACTION → VERIFY</h3>
+<div class="flow"><span class="step">LOCATE</span><span class="arrow">→</span><span class="step">ACTION</span><span class="arrow">→</span><span class="step">VERIFY</span></div>
+<p><b>Locator</b> finds the element. <b>Action</b> tells the browser what to do. <b>Assertion</b> proves the expected result.</p></div>
+<div class="card"><h3>What does <span class="inline">await</span> mean?</h3><p>Browser operations take time. <span class="inline">await</span> tells JavaScript to wait for the operation before continuing.</p>
+<div class="callout">Think: “Do this browser operation, finish it, then move to the next line.”</div></div>
+<div class="card full"><h3>Action vs retrieve vs assert</h3>
+<div class="table-wrap"><table><tr><th>Category</th><th>Examples</th><th>Meaning</th></tr>
+<tr><td>ACTION</td><td><code>fill()</code>, <code>click()</code>, <code>check()</code>, <code>uncheck()</code>, <code>selectOption()</code></td><td>DO IT</td></tr>
+<tr><td>RETRIEVE / ASK</td><td><code>inputValue()</code>, <code>isChecked()</code>, <code>count()</code>, <code>textContent()</code>, <code>getAttribute()</code></td><td>TELL ME WHAT HAPPENED</td></tr>
+<tr><td>ASSERT</td><td><code>toHaveValue()</code>, <code>toBeChecked()</code>, <code>toHaveCount()</code>, <code>toBeVisible()</code>, <code>toHaveAttribute()</code></td><td>PROVE IT IS CORRECT</td></tr>
+</table></div></div>
+</div>
+</section>
+
+<section class="section" id="locators">
+<div class="section-head"><div><h2>02. Locators</h2><div class="section-sub">How Playwright identifies the element you mean</div></div></div>
+<div class="grid">
+<div class="card"><h3>User-facing locators</h3><ul><li><span class="inline">getByRole()</span> — by role/name</li><li><span class="inline">getByLabel()</span> — form control by label</li><li><span class="inline">getByPlaceholder()</span> — placeholder</li><li><span class="inline">getByAltText()</span> — image alt text</li><li><span class="inline">getByTitle()</span> — title</li><li><span class="inline">getByTestId()</span> — test-specific attribute</li><li><span class="inline">getByText()</span> — visible text</li></ul></div>
+<div class="card"><h3>CSS / XPath / locator()</h3><p>Use <span class="inline">locator()</span> when a stable semantic locator is unavailable or when CSS/XPath is appropriate for the actual DOM.</p>
+<div class="code"><pre>page.locator('#username')
+page.locator('.product-image-wrapper')
+page.locator('input[type="checkbox"]')</pre></div>
+<div class="callout warn">CSS classes need a dot for each class: <span class="inline">.class1.class2</span>, not <span class="inline">.class1 class2</span>.</div></div>
+<div class="card"><h3>Position / filtering</h3><div class="code"><pre>locator.first()
+locator.last()
+locator.nth(2)
+locator.filter({ hasText: 'Blue Top' })
+locator.filter({ visible: true })
+await locator.all()</pre></div><p><span class="inline">nth(2)</span> means the third matching element because indexing starts at 0.</p></div>
+<div class="card"><h3>Locator discipline</h3><ul><li>Prefer meaningful, stable locators.</li><li>Do not use <span class="inline">nth()</span> blindly.</li><li>Inspect actual HTML before copying a locator.</li><li>A locator identifies an element; it does not perform the action.</li></ul></div>
+</div>
+</section>
+
+<section class="section" id="assertions">
+<div class="section-head"><div><h2>03. Assertions</h2><div class="section-sub">Prove the application behaved as expected</div></div></div>
+<div class="table-wrap"><table><tr><th>Assertion</th><th>Use</th></tr>
+<tr><td><code>toBeVisible()</code></td><td>Element is visible</td></tr><tr><td><code>toBeEnabled()</code></td><td>Element is enabled</td></tr>
+<tr><td><code>toBeEditable()</code></td><td>Textbox can be edited</td></tr><tr><td><code>toHaveValue()</code></td><td>Input / single-select contains expected value</td></tr>
+<tr><td><code>toBeChecked()</code></td><td>Checkbox/radio is selected</td></tr><tr><td><code>toHaveCount(n)</code></td><td>Exactly n DOM elements match</td></tr>
+<tr><td><code>toHaveLength(n)</code></td><td>JavaScript array has n items</td></tr><tr><td><code>toHaveAttribute()</code></td><td>Attribute has expected value</td></tr>
+<tr><td><code>toHaveText()</code></td><td>Element contains expected text</td></tr><tr><td><code>toHaveURL()</code></td><td>Page is at expected URL</td></tr>
+<tr><td><code>toHaveTitle()</code></td><td>Page has expected title</td></tr>
+</table></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Classic confusion</h3><div class="code"><pre>// Retrieve
+const value = await email.inputValue();
+
+// Assert
+await expect(email).toHaveValue('test@gmail.com');</pre></div></div>
+<div class="card"><h3>Count confusion</h3><div class="code"><pre>// Retrieve a number
+const count = await items.count();
+
+// Assert exact DOM count
+await expect(items).toHaveCount(5);
+
+// Array length
+const texts = await items.allTextContents();
+await expect(texts).toHaveLength(5);</pre></div></div>
+</div>
+</section>
+
+<section class="section" id="controls">
+<div class="section-head"><div><h2>04. UI controls</h2><div class="section-sub">Identify the control first, then choose the user action</div></div></div>
+<div class="table-wrap"><table><tr><th>Control</th><th>User action</th><th>Main Playwright action</th><th>Verification</th></tr>
+<tr><td>Textbox</td><td>Type / edit</td><td><code>fill()</code> / <code>type()</code></td><td><code>toHaveValue()</code></td></tr>
+<tr><td>Checkbox</td><td>Choose zero / one / many</td><td><code>check()</code> / <code>uncheck()</code></td><td><code>toBeChecked()</code></td></tr>
+<tr><td>Radio</td><td>Choose one</td><td><code>check()</code></td><td><code>toBeChecked()</code></td></tr>
+<tr><td>Native dropdown</td><td>Select option</td><td><code>selectOption()</code></td><td><code>toHaveValue()</code></td></tr>
+<tr><td>Auto-suggestion</td><td>Type → find → click</td><td><code>fill()</code> + click matching suggestion</td><td>Result / state / text</td></tr>
+</table></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Textbox</h3><div class="code"><pre>const email = page.getByRole('textbox', { name: 'Email Address' });
+
+await expect(email).toBeVisible();
+await expect(email).toBeEnabled();
+await expect(email).toBeEditable();
+
+await email.fill('test@gmail.com');
+await expect(email).toHaveValue('test@gmail.com');
+
+const value = await email.inputValue();</pre></div></div>
+<div class="card"><h3>Checkbox</h3><div class="code"><pre>const monday = page.getByLabel('Monday');
+
+await monday.check();
+await expect(monday).toBeChecked();
+
+const selected = await monday.isChecked();
+
+await monday.uncheck();</pre></div></div>
+<div class="card"><h3>Radio</h3><div class="code"><pre>const male = page.getByLabel('Male');
+
+await male.check();
+await expect(male).toBeChecked();</pre></div><p>Memory trick: <b>Radio = ONE</b>.</p></div>
+<div class="card"><h3>Native dropdown</h3><div class="code"><pre>const country = page.locator('#country');
+
+await country.selectOption('india');
+await expect(country).toHaveValue('india');
+
+await country.selectOption({ label: 'Germany' });
+await country.selectOption({ index: 2 });</pre></div></div>
+<div class="card full"><h3>Multi-select dropdown</h3><div class="code"><pre>const colors = page.locator('#colors');
+
+await colors.selectOption(['yellow', 'white']);
+
+const selectedOptions = page.locator('#colors option:checked');
+const selectedTexts = await selectedOptions.allTextContents();
+const selectedValues = await selectedOptions.evaluateAll(
+  options => options.map(option => option.value)
+);
+
+await expect(selectedOptions).toHaveCount(2);
+await expect(selectedValues).toEqual(['yellow', 'white']);</pre></div>
+<div class="callout">For multiple selected options, think in terms of an <b>array</b>. Retrieve selected values/text and compare the array rather than treating the control like a single value.</div></div>
+</div>
+</section>
+
+<section class="section" id="dynamic">
+<div class="section-head"><div><h2>05. Dynamic UI</h2><div class="section-sub">Elements that appear/change based on interaction</div></div></div>
+<div class="grid">
+<div class="card"><h3>Auto-suggestion dropdown</h3><div class="flow"><span class="step">TYPE</span><span class="arrow">→</span><span class="step">SUGGESTIONS</span><span class="arrow">→</span><span class="step">READ</span><span class="arrow">→</span><span class="step">MATCH</span><span class="arrow">→</span><span class="step">CLICK</span></div>
+<div class="code"><pre>await page.locator('#search').fill('java');
+
+const suggestions = page.locator('#suggestions li');
+const items = await suggestions.all();
+
+for (let item of items) {
+  const text = await item.textContent();
+
+  if (text && text.trim() === 'Java Selenium') {
+    await item.click();
+    break;
+  }
+}</pre></div>
+<div class="callout warn">Do not use <span class="inline">selectOption()</span> unless the control is a native <span class="inline">&lt;select&gt;</span>.</div></div>
+<div class="card"><h3>Dynamic button / timer</h3><p>Your practice page included a dynamic button/timer area. The key lesson is to interact with the state the application actually presents and verify the resulting state rather than relying on arbitrary delays.</p></div>
+<div class="card"><h3>Alerts & popups</h3><p>The practice page included simple, confirmation, and prompt-style modal alerts, plus popup-related exercises. The core idea is to identify whether you are dealing with a page element/modal or a separate browser/page event and automate the correct object.</p></div>
+<div class="card"><h3>Tabs inside a page</h3><p>For UI tabs, locate the tab buttons and verify the associated content/state. This is different from <b>browser tabs/pages</b>, which use the <span class="inline">Page</span> objects discussed later.</p></div>
+</div>
+</section>
+
+<section class="section" id="mouse">
+<div class="section-head"><div><h2>06. Mouse & keyboard</h2><div class="section-sub">Simulate common user interactions</div></div></div>
+<div class="grid">
+<div class="card"><h3>Mouse actions</h3><div class="code"><pre>await locator.hover();
+await locator.dblclick();
+await locator.click({ button: 'right' });
+await locator.scrollIntoViewIfNeeded();</pre></div></div>
+<div class="card"><h3>Keyboard actions</h3><div class="code"><pre>await locator.click();
+await page.keyboard.type('Bruce Wayne');
+await page.keyboard.press('Tab');
+await page.keyboard.press('Escape');</pre></div><p>Example workflow: click a field → type → Tab → type next field → Tab/Escape → assert values.</p></div>
+<div class="card full"><h3>Scrolling</h3><div class="code"><pre>const heading = page.getByText('Range Slider').first();
+
+await heading.scrollIntoViewIfNeeded();
+await expect(heading).toBeVisible();
+
+await page.locator('body').press('Home');</pre></div></div>
+</div>
+</section>
+
+<section class="section" id="date">
+<div class="section-head"><div><h2>07. Date pickers</h2><div class="section-sub">Two important patterns from your practice</div></div></div>
+<div class="grid">
+<div class="card"><h3>Calendar navigation</h3><p>Open the date picker, inspect the displayed month/year, navigate with the previous/next controls, then select the target date.</p><div class="code"><pre>const datePicker = page.locator('#datepicker');
+await datePicker.click();
+
+console.log(await page.locator('.ui-datepicker-year').innerText());
+console.log(await page.locator('.ui-datepicker-month').innerText());
+
+// navigate until the required month/year
+// then click the required date</pre></div></div>
+<div class="card"><h3>Native select inside a date picker</h3><div class="code"><pre>const yearDropdown = page.locator('.ui-datepicker-year');
+await yearDropdown.selectOption({ label: '2025' });
+
+const monthDropdown = page.locator('.ui-datepicker-month');
+// The actual option label on your practice page was 'Nov'
+await monthDropdown.selectOption({ label: 'Nov' });</pre></div>
+<div class="callout warn">One of your failures came from asking for <span class="inline">November</span> when the actual option label was <span class="inline">Nov</span>.</div></div>
+<div class="card full"><h3>Important debugging lesson</h3><p>A selector can be correct while the requested option is wrong. Always inspect the actual DOM/options. Also be careful with loop conditions when waiting for a combined year + month state.</p></div>
+</div>
+</section>
+
+<section class="section" id="drag">
+<div class="section-head"><div><h2>08. Drag, drop & range slider</h2><div class="section-sub">Interaction with non-text controls</div></div></div>
+<div class="grid">
+<div class="card"><h3>Drag and drop</h3><div class="code"><pre>const source = page.locator('#drag-src');
+const target = page.locator('#drag-tgt');
+
+await source.dragTo(target);
+
+const afterDropText = await target.innerText();
+console.log(afterDropText);</pre></div>
+<div class="callout danger">Do not compare a string to a Locator. <span class="inline">toHaveText()</span> expects a string or regular expression, not another Locator.</div></div>
+<div class="card"><h3>Range slider</h3><div class="code"><pre>const volumeSlider = page.locator('#volumeSlider');
+
+await volumeSlider.evaluate((slider) => {
+  slider.value = 80;
+});</pre></div><p>This is the simple DOM-property approach you practiced. Your class material did not add event dispatching to this exercise.</p></div>
+<div class="card full"><h3>Reset-state verification</h3><p>For drag/drop, capture the actual text value if you need to compare later:</p><div class="code"><pre>const initialText = await source.innerText();
+
+// after reset:
+await expect(target).toHaveText('Drop Here\nRelease to drop');</pre></div><p>Conceptually: retrieve the text first; then assert using the retrieved string.</p></div>
+</div>
+</section>
+
+<section class="section" id="frames">
+<div class="section-head"><div><h2>09. Frames / iframes</h2><div class="section-sub">A frame is a separate DOM boundary</div></div></div>
+<div class="grid">
+<div class="card"><h3>Why normal locators fail</h3><p><span class="inline">page.locator()</span> searches the main page DOM. An element inside an iframe belongs to that frame's DOM.</p><div class="flow"><span class="step">Main page DOM</span><span class="arrow">≠</span><span class="step">iframe DOM</span></div></div>
+<div class="card"><h3>Frame locator</h3><div class="code"><pre>const frame = page.frameLocator('#loginFrame');
+
+await frame
+  .locator('#username')
+  .fill('admin');</pre></div></div>
+<div class="card"><h3>Access a frame by URL</h3><div class="code"><pre>const frame1 = await page.frame({
+  url: 'https://ui.vision/demo/webtest/frames/frame_1'
+});
+
+await frame1
+  .getByRole('textbox')
+  .fill('STAD Solution');</pre></div></div>
+<div class="card"><h3>Nested frames</h3><div class="code"><pre>const frame3 = page.frame({ url: /frame_3/ });
+
+await frame3
+  .locator('input[name="mytext3"]')
+  .fill('welcome');
+
+const childFrames = frame3.childFrames();
+
+const radioButton = childFrames[0]
+  .locator('//[@id="i5"]/div[3]/div');
+
+await radioButton.check();
+await expect(radioButton).toBeChecked();</pre></div><p>Memory model: <b>main page → frame → child frame → element</b>.</p></div>
+</div>
+</section>
+
+<section class="section" id="pages">
+<div class="section-head"><div><h2>10. Multiple tabs / browser pages</h2><div class="section-sub">Separate pages in a browser context</div></div></div>
+<div class="grid">
+<div class="card"><h3>Manual page creation</h3><div class="code"><pre>const browser = await chromium.launch();
+
+const context = await browser.newContext();
+
+const page1 = await context.newPage();
+const page2 = await context.newPage();
+
+const allPages = context.pages();
+console.log(allPages.length);</pre></div></div>
+<div class="card"><h3>Wait for a newly opened page</h3><div class="code"><pre>const newPagePromise = context.waitForEvent('page');
+
+await page.getByText('New Tab').click();
+
+const newPage = await newPagePromise;
+await newPage.waitForLoadState();</pre></div></div>
+<div class="card full"><h3>Multiple pages at the same time</h3><div class="code"><pre>const [page1, page2, page3] = await Promise.all([
+  context.waitForEvent('page'),
+  page.getByText('OrangeHRM, Inc').click(),
+  page.getByText('forget password').click()
+]);</pre></div><p>Key idea: set up the event listener <b>before</b> the action that opens the page.</p></div>
+</div>
+</section>
+
+<section class="section" id="files">
+<div class="section-head"><div><h2>11. File upload & download</h2><div class="section-sub">A very common real-world automation task</div></div></div>
+<div class="grid">
+<div class="card"><h3>Single file upload</h3><div class="code"><pre>await page
+  .locator('#file-upload')
+  .setInputFiles('testdata/sample.pdf');</pre></div><p>The file path is relative to the project root in the exercise.</p></div>
+<div class="card"><h3>Multiple file upload</h3><div class="code"><pre>await page
+  .locator('#file-upload')
+  .setInputFiles([
+    'testdata/file1.pdf',
+    'testdata/file2.pdf'
+  ]);</pre></div><p>The same <span class="inline">setInputFiles()</span> concept handles multiple files when the input supports it.</p></div>
+<div class="card full"><h3>Download — the order matters</h3><div class="flow"><span class="step">Listen</span><span class="arrow">→</span><span class="step">Click</span><span class="arrow">→</span><span class="step">Await download</span><span class="arrow">→</span><span class="step">Save / inspect</span></div>
+<div class="code"><pre>const downloadPromise = page.waitForEvent('download');
+
+await page.getByText('Download').click();
+
+const download = await downloadPromise;
+
+console.log(download.suggestedFilename());
+
+await download.saveAs('downloads/sample.pdf');</pre></div>
+<div class="callout warn">If you click first and start listening afterward, you can miss the download event.</div></div>
+</div>
+</section>
+
+<section class="section" id="hooks">
+<div class="section-head"><div><h2>12. Hooks</h2><div class="section-sub">Reusable setup and cleanup around tests</div></div></div>
+<div class="table-wrap"><table><tr><th>Hook</th><th>When it runs</th><th>Typical use</th></tr>
+<tr><td><code>beforeAll</code></td><td>Once before tests in its scope</td><td>Suite-level setup</td></tr>
+<tr><td><code>beforeEach</code></td><td>Before every test</td><td>Navigate / reset test state</td></tr>
+<tr><td><code>afterEach</code></td><td>After every test</td><td>Cleanup / logging</td></tr>
+<tr><td><code>afterAll</code></td><td>Once after tests in its scope</td><td>Suite-level cleanup</td></tr>
+</table></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Best practical pattern</h3><div class="code"><pre>test.describe('Login Tests', () => {
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto(LOGIN_URL);
+  });
+
+  test('valid login', async ({ page }) => {
+    // test
+  });
+
+});</pre></div></div>
+<div class="card"><h3>Important distinction</h3><p>Use <span class="inline">beforeEach</span> when each test needs a fresh page/setup. Do not try to use the test-scoped <span class="inline">page</span> fixture as though it were a suite-wide object in <span class="inline">beforeAll</span>.</p></div>
+</div>
+</section>
+
+<section class="section" id="groups">
+<div class="section-head"><div><h2>13. Groups, describe & tags</h2><div class="section-sub">Organize a growing suite instead of keeping everything flat</div></div></div>
+<div class="grid">
+<div class="card"><h3>test.describe()</h3><div class="code"><pre>test.describe('Login Module', () => {
+
+  test('valid login', async ({ page }) => {
+    // ...
+  });
+
+  test('invalid login', async ({ page }) => {
+    // ...
+  });
+
+});</pre></div></div>
+<div class="card"><h3>Why groups matter</h3><ul><li>Cleaner structure</li><li>Selective execution</li><li>Shared hooks</li><li>Better debugging</li><li>Scalability</li><li>Team ownership</li><li>Clearer reports</li></ul></div>
+<div class="card full"><h3>Tags and grep</h3><div class="code"><pre>test('Valid login @smoke', async ({ page }) => {
+  // ...
+});
+
+test('Full login validation @regression', async ({ page }) => {
+  // ...
+});</pre><pre style="margin-top:10px">npx playwright test --grep "@smoke"
+npx playwright test -g "@smoke"
+npx playwright test --grep "@smoke|@regression"
+npx playwright test --grep-invert "@slow"
+npx playwright test --grep "@regression" --grep-invert "@slow"</pre></div></div>
+<div class="card"><h3>AND logic for tags</h3><div class="code"><pre>npx playwright test --grep "(?=.*@smoke)(?=.*@regression)"</pre></div><p>The class example used a regex lookahead to select tests carrying both tags.</p></div>
+</div>
+</section>
+
+<section class="section" id="execution">
+<div class="section-head"><div><h2>14. Execution model</h2><div class="section-sub">Sequential vs parallel and test isolation</div></div></div>
+<div class="grid">
+<div class="card"><h3>Sequential</h3><p>Tests run one after another in the same worker flow. Useful when you deliberately want controlled ordering, but independent tests are generally easier to maintain.</p></div>
+<div class="card"><h3>Parallel</h3><p>Independent tests can execute concurrently across workers. This can reduce total execution time, especially in CI.</p></div>
+<div class="card full"><h3>Test isolation</h3><p>Each test should be able to run independently. Avoid making one test depend on another test's state. This is also one of the major defenses against flaky tests.</p>
+<div class="callout">Professional mindset: <b>independent test + predictable state + stable locator + state-based assertion</b>.</div></div>
+</div>
+</section>
+
+<section class="section" id="reports">
+<div class="section-head"><div><h2>15. Playwright reports</h2><div class="section-sub">Turn raw execution into useful results</div></div></div>
+<div class="grid">
+<div class="card"><h3>Why reports matter</h3><ul><li>Quickly identify failing tests</li><li>Share results with non-technical stakeholders</li><li>Track regressions and trends</li><li>Useful in CI/CD</li></ul></div>
+<div class="card"><h3>HTML reporter</h3><div class="code"><pre>export default defineConfig({
+  reporter: 'html'
+});</pre></div></div>
+<div class="card full"><h3>Multiple reporters</h3><div class="code"><pre>export default defineConfig({
+  reporter: [
+    ['html'],
+    ['line'],
+    ['json', { outputFile: 'results.json' }]
+  ]
+});</pre></div></div>
+<div class="card full"><h3>CI-aware example from class</h3><div class="code"><pre>export default defineConfig({
+  reporter: process.env.CI
+    ? [['github'], ['html', { open: 'never' }]]
+    : [['html'], ['line']]
+});</pre></div><p><span class="inline">open: 'never'</span> prevents the HTML report from automatically opening a browser in CI.</p></div>
+</div>
+</section>
+
+<section class="section" id="flaky">
+<div class="section-head"><div><h2>16. Flaky tests, retries & repeatEach</h2><div class="section-sub">The same test sometimes passes and sometimes fails without a relevant code change</div></div></div>
+<div class="grid">
+<div class="card"><h3>What is flaky?</h3><div class="flow"><span class="step">Same test</span><span class="arrow">+</span><span class="step">Same app</span><span class="arrow">+</span><span class="step">Same environment</span><span class="arrow">→</span><span class="step">Different result</span></div></div>
+<div class="card"><h3>Common causes</h3><ol><li>Timing / synchronization</li><li>Unstable or incorrect locators</li><li>Slow API / network</li><li>Dynamic test data</li><li>Race conditions</li><li>Tests depending on other tests</li></ol></div>
+<div class="card"><h3>Retries</h3><div class="code"><pre>export default defineConfig({
+  retries: 2
+});</pre></div><p>Retry runs a test again <b>when it fails</b>. If it passes on retry, the result can be reported as flaky.</p></div>
+<div class="card"><h3>repeatEach</h3><p>Repeats every test, including tests that pass, mainly to investigate instability.</p><div class="callout warn">Do not use retries as a substitute for fixing a flaky test's root cause.</div></div>
+<div class="card full"><h3>Retries vs repeatEach</h3><div class="table-wrap"><table><tr><th>Feature</th><th>retries</th><th>repeatEach</th></tr>
+<tr><td>Purpose</td><td>Retry failed tests</td><td>Repeat every test</td></tr>
+<tr><td>Passing test rerun?</td><td>No</td><td>Yes</td></tr>
+<tr><td>Failed test rerun?</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Flaky investigation</td><td>Useful</td><td>Very useful</td></tr>
+<tr><td>Typical use</td><td>CI/CD</td><td>Investigation</td></tr>
+</table></div></div>
+</div>
+</section>
+
+<section class="section" id="orange">
+<div class="section-head"><div><h2>17. OrangeHRM project</h2><div class="section-sub">Your first structured project using groups + hooks + quality-focused coverage</div></div></div>
+<div class="grid">
+<div class="card"><h3>Basic login coverage you executed</h3><ol><li>Login page</li><li>Login UI elements</li><li>Valid credentials</li><li>Invalid username</li><li>Invalid password</li><li>Invalid username + password</li><li>Empty username</li><li>Empty password</li><li>Empty username + password</li><li>Forgot password</li></ol></div>
+<div class="card"><h3>Professional grouping direction</h3><ul><li><b>Smoke:</b> availability, essential UI, valid login, forgot-password navigation</li><li><b>Regression:</b> validations, whitespace, masking, refresh/state, URL leakage, boundary behavior</li><li><b>Security / robustness:</b> harmless injection/XSS checks and resilience observations</li></ul></div>
+<div class="card full"><h3>What you learned from your actual failures</h3><ul><li><span class="inline">getByText('Dashboard').nth(2)</span> was wrong because there were not three matching elements. A heading role was more precise.</li><li><span class="inline">getByText('Reset Password')</span> matched both heading and button. Use a more specific role/name when strict mode finds multiple matches.</li><li>URL assertions can pass even when a later UI assertion fails.</li></ul></div>
+</div>
+</section>
+
+<section class="section" id="mistakes">
+<div class="section-head"><div><h2>18. Your actual debugging lessons</h2><div class="section-sub">These are worth revising because you encountered them yourself</div></div></div>
+<div class="grid">
+<div class="card"><h3>1. Locator ≠ element state</h3><p>Creating a locator does not mean the element is visible, selected, or ready. Use the appropriate assertion/state query.</p></div>
+<div class="card"><h3>2. Retrieve vs assert</h3><p><span class="inline">inputValue()</span> gets a value; <span class="inline">toHaveValue()</span> checks it. Same idea for <span class="inline">count()</span> vs <span class="inline">toHaveCount()</span>.</p></div>
+<div class="card"><h3>3. Missing await</h3><p>If a method returns a Promise and you forget <span class="inline">await</span>, you may compare a Promise instead of the actual result.</p></div>
+<div class="card"><h3>4. Wrong expected type</h3><p><span class="inline">toHaveText()</span> expects a string/regex, not a Locator object.</p></div>
+<div class="card"><h3>5. Strict mode</h3><p>Multiple matches can make Playwright reject an ambiguous locator. Make the locator more specific instead of blindly adding positions.</p></div>
+<div class="card"><h3>6. CSS selector syntax</h3><p>Classes require dots; attribute selectors need correct quoting/brackets. A malformed selector can fail before the browser even searches for the element.</p></div>
+<div class="card"><h3>7. Actual DOM beats assumptions</h3><p>Your date-picker failure showed that the actual option label was <b>Nov</b>, not <b>November</b>. Inspect the page instead of guessing.</p></div>
+<div class="card"><h3>8. Event listener order</h3><p>For downloads and new pages, register the event listener/promise before triggering the action.</p></div>
+</div>
+</section>
+
+<section class="section" id="interview">
+<div class="section-head"><div><h2>19. Interview quick-fire</h2><div class="section-sub">Answer these without opening the code</div></div></div>
+<div class="grid">
+<div class="card"><h3>Core</h3>
+<div class="q"><strong>What is a locator?</strong><br>How does it differ from an action?</div>
+<div class="q"><strong>Why is await needed?</strong><br>What happens if you omit it?</div>
+<div class="q"><strong>What is an assertion?</strong><br>Why is an action alone not enough?</div>
+</div>
+<div class="card"><h3>Controls</h3>
+<div class="q"><strong>fill() vs inputValue()?</strong></div>
+<div class="q"><strong>check() vs isChecked() vs toBeChecked()?</strong></div>
+<div class="q"><strong>count() vs toHaveCount() vs array.length vs toHaveLength()?</strong></div>
+<div class="q"><strong>Native dropdown vs auto-suggestion?</strong></div>
+</div>
+<div class="card"><h3>Framework</h3>
+<div class="q"><strong>Why test.describe()?</strong></div>
+<div class="q"><strong>beforeAll vs beforeEach?</strong></div>
+<div class="q"><strong>Why should tests be independent?</strong></div>
+<div class="q"><strong>When would you use tags + --grep?</strong></div>
+</div>
+<div class="card"><h3>Advanced practical</h3>
+<div class="q"><strong>Why does page.locator() fail inside an iframe?</strong></div>
+<div class="q"><strong>Why must waitForEvent('download') come before click?</strong></div>
+<div class="q"><strong>retries vs repeatEach?</strong></div>
+<div class="q"><strong>What makes a test flaky?</strong></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="flash">
+<h2 style="margin-top:0">⚡ 60-second final memory sheet</h2>
+<div class="table-wrap"><table><tr><th>Topic</th><th>Remember this</th></tr>
+<tr><td>Locator</td><td>FIND the element</td></tr>
+<tr><td>Action</td><td>DO what the user does</td></tr>
+<tr><td>Assertion</td><td>PROVE the expected result</td></tr>
+<tr><td>Textbox</td><td>VALUE</td></tr>
+<tr><td>Radio</td><td>ONE choice</td></tr>
+<tr><td>Checkbox</td><td>MANY choices</td></tr>
+<tr><td>Native dropdown</td><td><code>selectOption()</code></td></tr>
+<tr><td>Auto-suggestion</td><td>TYPE → FIND → CLICK</td></tr>
+<tr><td>Frame</td><td>Separate DOM boundary</td></tr>
+<tr><td>New tab/page</td><td>Listen for <code>page</code> event before action</td></tr>
+<tr><td>Download</td><td>Listen → click → await → save/inspect</td></tr>
+<tr><td>Hooks</td><td>beforeAll / beforeEach / afterEach / afterAll</td></tr>
+<tr><td>Groups</td><td><code>test.describe()</code></td></tr>
+<tr><td>Tags</td><td><code>--grep</code> / <code>--grep-invert</code></td></tr>
+<tr><td>Flaky</td><td>Same test, different result without relevant code change</td></tr>
+<tr><td>retries</td><td>Retry failed tests</td></tr>
+<tr><td>repeatEach</td><td>Repeat every test to investigate instability</td></tr>
+<tr><td>Reports</td><td>Turn execution results into readable evidence</td></tr>
+</table></div>
+</div>
+</section>
+
+<footer>Built as a course-based revision page from the Playwright materials and practical exercises you uploaded. Use it actively: hide the code, explain the concept aloud, then reproduce it in VS Code.</footer>
+</main>
+</div>
+
+<script>
+function expandAll(){
+  document.querySelectorAll('details').forEach(d=>d.open=true);
+}
+function filterPage(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  document.querySelectorAll('.section').forEach(section=>{
+    if(!q){section.classList.remove('hidden');return;}
+    const match=section.innerText.toLowerCase().includes(q);
+    section.classList.toggle('hidden',!match);
+  });
+}
+</script>
+</body>
+</html>
