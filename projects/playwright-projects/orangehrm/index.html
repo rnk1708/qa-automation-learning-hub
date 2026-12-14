@@ -1,1 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OrangeHRM UI automation project case study built with Playwright, JavaScript and the Page Object Model.">
+<title>OrangeHRM | Playwright Automation Case Study</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#172438;--ink:#e8eef8;--muted:#a7b4c8;--line:#29384d;--accent:#75b9ff;--green:#75d6ae;--amber:#f6c77a;--red:#ff9d9d;--shadow:0 16px 42px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 82% 0%,#1b3453 0,transparent 34%),var(--bg);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1120px;margin:auto;padding:28px 22px 72px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:12px}.mark{height:34px;width:34px;border-radius:10px;background:linear-gradient(135deg,#ff9b58,#f05d42);display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px}.toplinks{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}.hero,.card{background:linear-gradient(160deg,rgba(23,36,56,.97),rgba(16,27,43,.97));border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.hero{padding:clamp(24px,5vw,52px);position:relative;overflow:hidden}.eyebrow{color:var(--green);font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.05;letter-spacing:-.045em;margin:12px 0 16px;max-width:820px}.hero p{max-width:780px;color:var(--muted);font-size:17px;margin:0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.chip,.pill{border:1px solid #38516c;background:#162b42;color:#cfe6ff;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:10px;background:#2476c6;color:#fff;font-weight:800;font-size:13px}.btn.secondary{background:#1a2b40;border:1px solid #38516c;color:var(--ink)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat{background:rgba(18,29,46,.9);border:1px solid var(--line);border-radius:15px;padding:17px}.stat strong{font-size:28px;display:block;letter-spacing:-.04em}.stat span{font-size:12px;color:var(--muted)}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;margin-top:18px}.side{align-self:start;position:sticky;top:18px;background:rgba(18,29,46,.9);border:1px solid var(--line);border-radius:15px;padding:16px}.side b{display:block;margin-bottom:9px}.side a{display:block;color:var(--muted);font-size:13px;padding:6px 0}.content{min-width:0}.card{padding:24px;margin-bottom:16px}.card h2{font-size:23px;letter-spacing:-.025em;margin:0 0 10px}.card h3{font-size:16px;margin:18px 0 7px}.sub{color:var(--muted);margin-top:0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{background:var(--panel2);border:1px solid var(--line);padding:15px;border-radius:13px}.mini h3{margin:0 0 5px}.mini p{margin:0;color:var(--muted);font-size:13px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:500px;background:#111c2c}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#1a2b40;color:#d9e9fa;font-size:12px;text-transform:uppercase;letter-spacing:.06em}td{font-size:13px;color:#d5dfed}tr:last-child td{border-bottom:0}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#b9dcff;background:#0c1726;padding:2px 5px;border-radius:5px;font-size:.92em}pre{margin:0;padding:16px;background:#081321;border:1px solid #263950;border-radius:12px;overflow:auto;color:#d8e8f7;font-size:12px;line-height:1.65}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch}.node{background:#132b42;border:1px solid #34516e;border-radius:10px;padding:12px;text-align:center;font-size:12px;font-weight:800}.node small{display:block;color:var(--muted);font-weight:500;margin-top:4px}.note{border-left:3px solid var(--amber);background:#2b2418;padding:13px 15px;border-radius:0 10px 10px 0;color:#f3dfbd;font-size:13px;margin-top:14px}.good{border-left-color:var(--green);background:#142b29;color:#c8f1e0}.muted{color:var(--muted)}ul{padding-left:20px;color:#d5dfed}li{margin:6px 0}.links{display:flex;gap:9px;flex-wrap:wrap}.links a{border:1px solid #38516c;background:#14263a;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700}details{border:1px solid var(--line);border-radius:11px;margin:10px 0;background:#101b2a}summary{cursor:pointer;padding:12px 14px;font-weight:750}details .detail{padding:0 14px 14px;color:var(--muted);font-size:13px}.tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--green);font-weight:800}.footer{color:var(--muted);text-align:center;padding:24px 0;font-size:12px}.copy{float:right;background:#1b3855;border:1px solid #355475;color:#e7f3ff;border-radius:7px;padding:5px 9px;cursor:pointer;font-size:11px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static}.side nav{display:grid;grid-template-columns:repeat(2,1fr);gap:0 12px}.stats{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+@media print{body{background:white;color:#111}.wrap{max-width:none;padding:0}.hero,.card,.stat,.side{box-shadow:none;background:white;color:#111;border:1px solid #ccc}.hero p,.sub,.muted,.stat span,td,li{color:#333}.side,.actions,.toplinks,.copy{display:none!important}.layout{display:block}.card{break-inside:avoid}pre{background:#f4f4f4;color:#111;white-space:pre-wrap}code{background:#eee;color:#111}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="mark">OH</span><span>QA Automation · Project Case Study</span></div>
+    <nav class="toplinks"><a href="../../../index.html">Learning Hub</a><a href="../../../guides/playwright/">Playwright Guide</a><a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation" target="_blank" rel="noopener">Source Repository ↗</a></nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Featured practical project · Playwright</div>
+    <h1>OrangeHRM UI Automation Framework</h1>
+    <p>A learning and portfolio project that applies Playwright with JavaScript and the Page Object Model to automate selected OrangeHRM workflows. The framework separates test specifications, page interactions, shared setup, test data, utilities and configuration.</p>
+    <div class="chips"><span class="chip">Playwright Test</span><span class="chip">JavaScript</span><span class="chip">Page Object Model</span><span class="chip">Fixtures & Hooks</span><span class="chip">JSON / Excel</span><span class="chip">HTML / Allure reporting configuration</span></div>
+    <div class="actions">
+      <a class="btn" href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation" target="_blank" rel="noopener">View source code ↗</a>
+      <a class="btn secondary" href="https://opensource-demo.orangehrmlive.com/web/index.php/auth/login" target="_blank" rel="noopener">Open application ↗</a>
+      <a class="btn secondary" href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/tree/main/Suite-Documents" target="_blank" rel="noopener">Test design documents ↗</a>
+      <button class="btn secondary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Project summary">
+    <div class="stat"><strong>33</strong><span>Documented test cases</span></div>
+    <div class="stat"><strong>4</strong><span>Application modules</span></div>
+    <div class="stat"><strong>3</strong><span>Configured browser projects</span></div>
+    <div class="stat"><strong>POM</strong><span>Design pattern</span></div>
+  </section>
+
+  <div class="layout">
+    <aside class="side"><b>Project contents</b><nav>
+      <a href="#overview">Overview</a><a href="#coverage">Test coverage</a><a href="#architecture">Framework architecture</a><a href="#implementation">Implementation details</a><a href="#execution">Run the project</a><a href="#reporting">Reporting & artifacts</a><a href="#status">Execution status</a><a href="#challenges">Challenges & learning</a><a href="#improvements">Future improvements</a><a href="#links">Source links</a>
+    </nav></aside>
+
+    <main class="content">
+      <section class="card" id="overview">
+        <div class="tag">01 · Overview</div><h2>Project objective</h2>
+        <p class="sub">Validate selected functional and regression workflows in the OrangeHRM demo application through browser-based automation.</p>
+        <div class="grid2">
+          <div class="mini"><h3>Application under test</h3><p>OrangeHRM open-source demo web application. The environment and its data are public and may change independently of this project.</p></div>
+          <div class="mini"><h3>Automation approach</h3><p>Playwright Test with JavaScript, organised around page objects, reusable fixtures, hooks and separate test data.</p></div>
+          <div class="mini"><h3>Test design</h3><p>Smoke, regression, negative-validation and security/robustness-oriented checks across selected modules.</p></div>
+          <div class="mini"><h3>Project intent</h3><p>Demonstrate practical framework organisation, UI test design, reusable code and test execution practices as a learning project.</p></div>
+        </div>
+      </section>
+
+      <section class="card" id="coverage">
+        <div class="tag">02 · Test coverage</div><h2>Documented test coverage</h2>
+        <p class="sub">The project README documents 33 test cases distributed across four application modules.</p>
+        <div class="tablewrap"><table><thead><tr><th>Module</th><th>Cases</th><th>Coverage examples</th></tr></thead><tbody>
+          <tr><td><b>Login</b></td><td>10</td><td>Login page availability and controls, valid and invalid credentials, form validation, navigation, boundary and security-related checks.</td></tr>
+          <tr><td><b>Admin</b></td><td>7</td><td>User management, search, user creation, validation, editing and deletion.</td></tr>
+          <tr><td><b>Recruitment</b></td><td>6</td><td>Candidate search, form validation, input controls, resume upload and candidate creation.</td></tr>
+          <tr><td><b>My Info</b></td><td>10</td><td>Personal details, validation, contact details, section navigation and related forms.</td></tr>
+          <tr><td><b>Total</b></td><td><b>33</b></td><td>Documented test design coverage; not a claim that every case currently passes.</td></tr>
+        </tbody></table></div>
+        <div class="note">Four Admin cases are marked with Playwright <code>test.fixme</code> in the current project documentation and are intentionally skipped.</div>
+      </section>
+
+      <section class="card" id="architecture">
+        <div class="tag">03 · Framework architecture</div><h2>How the framework is organised</h2>
+        <p class="sub">This diagram reflects the folders and components present in the source repository.</p>
+        <div class="flow">
+          <div class="node">Test specs<small>tests/*.spec.js</small></div>
+          <div class="node">Custom fixtures<small>fixtures/baseFixture.js</small></div>
+          <div class="node">Page objects<small>pages/*.js</small></div>
+          <div class="node">Utilities & data<small>utils/ · testdata/</small></div>
+          <div class="node">Playwright config<small>Browser & reporter setup</small></div>
+        </div>
+        <p class="muted" style="font-size:13px;margin-top:14px">Shared hooks provide before/after test behaviour. Page objects encapsulate page-level locators and actions. The test specifications describe the scenarios and use fixtures to receive prepared objects and test data.</p>
+        <h3>Repository structure</h3>
+        <pre><button class="copy" onclick="copyBlock(this)">Copy</button><code>OrangeHRM-Playwright-Automation/
+├── constants/       # Application constants
+├── fixtures/        # Custom Playwright fixtures
+├── hooks/           # Shared setup and teardown
+├── pages/           # Page Object Model classes
+├── tests/           # Test specifications by module
+├── testdata/        # JSON, Excel and resume data
+├── utils/           # Reusable methods and readers
+├── Suite-Documents/ # Test design and framework documents
+├── playwright.config.js
+├── package.json
+├── package-lock.json
+├── Jenkinsfile
+└── .gitignore</code></pre>
+        <details><summary>What happens during a test?</summary><div class="detail">The Playwright test runner starts a test and its configured hooks. The custom fixture layer creates the requested page-object instances and can supply data through the JSON reader. The test spec calls page-object methods. Page objects interact with the browser page, while common utilities support reusable operations. Assertions verify the expected application behaviour.</div></details>
+      </section>
+
+      <section class="card" id="implementation">
+        <div class="tag">04 · Implementation details</div><h2>Key framework components</h2>
+        <details open><summary>Page Object Model (POM)</summary><div class="detail">Page classes in <code>pages/</code> include LoginPage, DashboardPage, ResetPasswordPage, AdminPage, RecruitmentPage and MyInfoPage. The goal is to keep page-specific locators and interactions outside the test scenario, making test specs easier to read and page changes easier to maintain.</div></details>
+        <details><summary>Custom fixtures – baseFixture.js</summary><div class="detail">The custom fixture extends Playwright's base test and prepares page-object instances such as LoginPage, DashboardPage, AdminPage, RecruitmentPage and MyInfoPage. It also provides JSON-driven login and My Info data and registers the project's shared hooks.</div></details>
+        <details><summary>Hooks – hooks.js</summary><div class="detail">The current hook file logs the start and end of execution, navigates to the application before each test, checks that the username field is visible, and attempts to capture and attach a screenshot when a test does not meet its expected status.</div></details>
+        <details><summary>Test data – JSON and Excel</summary><div class="detail">The repository includes <code>loginData.json</code>, <code>myInfoData.json</code>, <code>OrangeHRMData.xlsx</code> and <code>RecruitmentData.xlsx</code>. It also contains a resume test-data file. JSON and Excel readers are present under <code>utils/</code>.</div></details>
+        <details><summary>Test organisation</summary><div class="detail">Test specifications are separated by application module: <code>login.spec.js</code>, <code>admin.spec.js</code>, <code>recruitment.spec.js</code> and <code>myInfo.spec.js</code>. The Login spec includes smoke, regression and security/robustness-oriented describe groups.</div></details>
+        <details><summary>Configuration and browsers</summary><div class="detail">The current Playwright configuration defines Chromium, Firefox and WebKit projects, one worker, CI-dependent retries, action/navigation timeouts, Playwright HTML reporting, Allure result output, and retention of screenshots, traces and videos for failures.</div></details>
+      </section>
+
+      <section class="card" id="execution">
+        <div class="tag">05 · Run locally</div><h2>How to execute the project</h2>
+        <p class="sub">Requirements: Node.js, npm, Git and access to the OrangeHRM demo application.</p>
+        <h3>1. Clone the repository</h3><pre><button class="copy" onclick="copyBlock(this)">Copy</button><code>git clone https://github.com/rnk1708/OrangeHRM-Playwright-Automation.git
+cd OrangeHRM-Playwright-Automation</code></pre>
+        <h3>2. Install dependencies and browsers</h3><pre><button class="copy" onclick="copyBlock(this)">Copy</button><code>npm ci
+npx playwright install</code></pre>
+        <h3>3. Run the full Chromium suite</h3><pre><button class="copy" onclick="copyBlock(this)">Copy</button><code>npx playwright test --project=chromium --workers=1</code></pre>
+        <h3>4. Run an individual module</h3><pre><button class="copy" onclick="copyBlock(this)">Copy</button><code>npx playwright test tests/login.spec.js --project=chromium --workers=1
+npx playwright test tests/admin.spec.js --project=chromium --workers=1
+npx playwright test tests/recruitment.spec.js --project=chromium --workers=1
+npx playwright test tests/myInfo.spec.js --project=chromium --workers=1</code></pre>
+        <h3>5. Open the HTML report</h3><pre><button class="copy" onclick="copyBlock(this)">Copy</button><code>npx playwright show-report</code></pre>
+      </section>
+
+      <section class="card" id="reporting">
+        <div class="tag">06 · Reporting</div><h2>Reporting and debugging artifacts</h2>
+        <ul>
+          <li>Playwright list reporter for terminal execution output.</li>
+          <li>Playwright HTML reporter configured to write to <code>playwright-report/</code>.</li>
+          <li>Allure Playwright reporter configured to write to <code>allure-results/</code>.</li>
+          <li>Screenshots, traces and videos configured to be retained for failures.</li>
+          <li>A Jenkinsfile is present in the repository as a pipeline definition.</li>
+        </ul>
+        <div class="note">The presence of a Jenkinsfile and reporting configuration is not, by itself, proof of a successfully executed Jenkins pipeline or a current published report. Those results should only be claimed after a fresh run.</div>
+      </section>
+
+      <section class="card" id="status">
+        <div class="tag">07 · Execution transparency</div><h2>Known test status</h2>
+        <p class="sub">The repository README records the following results from a previously documented full Chromium run:</p>
+        <div class="grid2">
+          <div class="mini"><h3 style="color:var(--green)">25 passed</h3><p>Reported in the documented full run.</p></div>
+          <div class="mini"><h3 style="color:var(--red)">4 failed</h3><p>Intermittent failures were noted.</p></div>
+          <div class="mini"><h3 style="color:var(--amber)">4 skipped</h3><p>Four Admin cases use <code>test.fixme</code>.</p></div>
+          <div class="mini"><h3>Focused re-runs</h3><p>README notes selected MI01 and R03 repeat runs passed individually.</p></div>
+        </div>
+        <div class="note">These are historical results recorded in the project's README, not a live status or a guarantee of the latest run. The README says full-suite stability remains under investigation and the public demo application's state can change.</div>
+      </section>
+
+      <section class="card" id="challenges">
+        <div class="tag">08 · Engineering lessons</div><h2>Challenges and learning</h2>
+        <ul>
+          <li><b>Dynamic demo data:</b> public demo records can change or be removed, so tests should avoid relying on unstable records where possible.</li>
+          <li><b>Locator and timing issues:</b> a visible page does not guarantee that a particular locator is unique, ready or in the expected state.</li>
+          <li><b>Suite-level reliability:</b> tests that pass in isolation may behave differently when executed together; shared state, data dependency and cleanup need investigation.</li>
+          <li><b>Failure diagnosis:</b> screenshots, traces, videos and execution logs help distinguish application defects from test, data or environment issues.</li>
+          <li><b>Maintainability:</b> separating specs, page objects, fixtures, hooks, data and utilities helps reduce duplication and localise changes.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="improvements">
+        <div class="tag">09 · Next improvements</div><h2>Planned improvements</h2>
+        <ul>
+          <li>Investigate and resolve intermittent full-suite failures.</li>
+          <li>Improve test-data isolation and cleanup for scenarios that create records.</li>
+          <li>Review locator resilience and synchronization around dynamic controls.</li>
+          <li>Validate the Jenkins pipeline with an actual run before claiming CI execution.</li>
+          <li>Refresh execution evidence and document the date, browser and command used for each run.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="links">
+        <div class="tag">10 · Source code</div><h2>Explore the implementation</h2>
+        <p class="sub">All links open the original project repository. This showcase page is a companion overview, not a copy of the source code.</p>
+        <div class="links">
+          <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation" target="_blank" rel="noopener">Repository ↗</a>
+          <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/tree/main/tests" target="_blank" rel="noopener">Test specs ↗</a>
+          <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/tree/main/pages" target="_blank" rel="noopener">Page objects ↗</a>
+          <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/tree/main/fixtures" target="_blank" rel="noopener">Fixtures ↗</a>
+          <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/tree/main/hooks" target="_blank" rel="noopener">Hooks ↗</a>
+          <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/tree/main/utils" target="_blank" rel="noopener">Utilities ↗</a>
+          <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/tree/main/testdata" target="_blank" rel="noopener">Test data ↗</a>
+          <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/tree/main/Suite-Documents" target="_blank" rel="noopener">Test documents ↗</a>
+          <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/playwright.config.js" target="_blank" rel="noopener">Configuration ↗</a>
+          <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/Jenkinsfile" target="_blank" rel="noopener">Jenkinsfile ↗</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="footer">OrangeHRM Playwright Automation · Project learning and portfolio case study · <a href="../../../index.html">Back to QA Automation Learning Hub</a></footer>
+</div>
+<script>
+function copyBlock(button){const code=button.parentElement.querySelector('code');const text=code.innerText;navigator.clipboard?.writeText(text).then(()=>{const old=button.innerText;button.innerText='Copied';setTimeout(()=>button.innerText=old,1200)}).catch(()=>{button.innerText='Select to copy'})}
+</script>
+</body>
+</html>
 
