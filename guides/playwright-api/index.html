@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive Playwright API testing guide covering APIRequestContext, request fixtures, CRUD requests, assertions, authentication and UI/API integration.">
+<title>Playwright API Testing | QA Automation Revision</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--panel:#121e30;--panel2:#192a40;--line:#2b405b;--text:#eef5ff;--muted:#a8bad1;--accent:#75d6c1;--blue:#88baff;--amber:#ffd18b;--red:#ff9292;--code:#070e18}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#143d4a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.65 Inter,system-ui,Segoe UI,Arial,sans-serif}a{color:var(--blue)}button,input{font:inherit}.top{position:sticky;top:0;z-index:5;background:#0a1220ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.topin{max-width:1440px;margin:auto;padding:12px 20px;display:flex;gap:10px;align-items:center}.brand{font-weight:850;letter-spacing:.06em;margin-right:auto}.brand small{display:block;color:var(--muted);font-size:10px}.search{width:min(390px,35vw);background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px}.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 11px;cursor:pointer}.layout{max-width:1440px;margin:auto;padding:22px;display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px}.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.side h3{margin:0 0 10px;font-size:15px}.side nav{display:grid;gap:3px}.side a{color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:7px;font-size:12px}.side a:hover{background:var(--panel2);color:var(--text)}.main{min-width:0}.hero,.card{background:linear-gradient(160deg,#14283a,#111d2e);border:1px solid var(--line);border-radius:17px;padding:22px;margin-bottom:16px}.hero{padding:30px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.12;letter-spacing:-.04em;margin:10px 0}.hero p,.muted{color:var(--muted)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.chip,.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--muted);font-size:11px}.tag.core{color:var(--accent);border-color:#28695c}.tag.depth{color:var(--amber);border-color:#785a31}.card h2{margin:8px 0 10px;font-size:23px}.card h3{margin:20px 0 7px;font-size:17px}.card p,.card li{color:#cbd8e8}.card strong{color:#fff}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mini{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px;color:var(--muted);font-size:13px}.mini b{display:block;color:var(--text);margin-bottom:5px}pre{position:relative;background:var(--code);border:1px solid #263b54;border-radius:11px;padding:15px;overflow:auto;color:#dce8ff;font:12.5px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}pre code{white-space:pre}.copy{position:absolute;right:8px;top:8px;background:#243b52;border:1px solid #41617c;color:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:11px}table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px;vertical-align:top}th{color:#fff;background:#1a3045}td{color:#c8d7e8}details{background:#132338;border:1px solid var(--line);border-radius:10px;margin:9px 0;padding:11px 13px}summary{cursor:pointer;font-weight:700;color:#eaf2ff}.callout{border-left:3px solid var(--blue);background:#122a3c;padding:12px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#d6e4f8}.warn{border-left-color:var(--amber)}.danger{border-left-color:var(--red)}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.check{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px;color:#d5dfef;font-size:13px}.check input{accent-color:#65cda0;margin-right:7px}.quizq{padding:12px 0;border-bottom:1px solid var(--line)}.quizq label{display:block;color:#cbd7e8;font-size:13px;margin:5px 0}.quizq input{accent-color:#7eb6ff}.result{margin-top:12px;font-weight:800;color:var(--accent)}.footer{color:var(--muted);font-size:12px;text-align:center;padding:22px}@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none}.side nav{grid-template-columns:repeat(2,1fr)}.search{width:100%;order:3;flex-basis:100%}.topin{flex-wrap:wrap}.two{grid-template-columns:1fr}}@media(max-width:560px){.layout{padding:12px}.hero,.card{padding:17px}.checklist{grid-template-columns:1fr}.side nav{grid-template-columns:1fr}.topin{padding:10px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><div class="brand">QA AUTOMATION <small>PLAYWRIGHT API TESTING REVISION</small></div><input class="search" id="search" placeholder="Search API concepts, code, interview questions…"><button class="btn" onclick="window.print()">Print / PDF</button></div></header>
+<div class="layout"><aside class="side"><h3>Revision map</h3><nav>
+<a href="#intro">Why API testing in Playwright?</a><a href="#request-fixture">Request fixture</a><a href="#get">GET request</a><a href="#post">POST request</a><a href="#methods">PUT, PATCH and DELETE</a><a href="#response">Response validation</a><a href="#params">Headers and parameters</a><a href="#auth">Authentication</a><a href="#context">Request contexts and cookies</a><a href="#chaining">API chaining</a><a href="#ui-api">API + UI integration</a><a href="#data">Test data and cleanup</a><a href="#debug">Debugging and pitfalls</a><a href="#design">Test design edge cases</a><a href="#interview">Interview questions</a><a href="#quiz">Knowledge check</a><a href="#checklist">Revision checklist</a></nav></aside>
+<main class="main">
+<section class="hero"><div class="eyebrow">Playwright Test · JavaScript / TypeScript</div><h1>API Testing with Playwright</h1><p>Use Playwright's APIRequestContext to test REST endpoints directly from your test suite, prepare data for UI tests, and verify the server state after browser actions.</p><div class="chips"><span class="chip">APIRequestContext</span><span class="chip">request fixture</span><span class="chip">GET / POST / PUT / PATCH / DELETE</span><span class="chip">Assertions</span><span class="chip">Authentication</span><span class="chip">UI + API integration</span></div><div class="callout">This guide is separate from your Postman + Rest Assured guide. Playwright API tests are written in JavaScript or TypeScript using Playwright's own API request client. No browser page is required for API-only tests.</div></section>
+<section class="card" id="intro"><span class="tag core">Foundation</span><h2>1. What is API testing in Playwright?</h2><p>Playwright provides <code>APIRequestContext</code> for sending HTTP(S) requests from Node.js. Use it to test service endpoints, set up server-side state before opening a page, or verify server-side effects after a UI workflow.</p><div class="two"><div class="mini"><b>API-only test</b>Send a request, inspect status / headers / JSON body and assert the expected API behaviour. Browser UI is not required.</div><div class="mini"><b>UI + API test</b>Create or prepare data through API, validate it in the UI, or perform a UI action and verify the resulting state through API.</div></div><p><strong>How it differs from Postman:</strong> Postman is a GUI/API client with collection scripts. Playwright API testing is code-based and integrates with Playwright Test fixtures, assertions, setup and teardown.</p></section>
+<section class="card" id="request-fixture"><span class="tag core">Core pattern</span><h2>2. Built-in request fixture</h2><p>The built-in <code>request</code> fixture supplies an APIRequestContext for a test. It can use options such as <code>baseURL</code> and <code>extraHTTPHeaders</code> from Playwright configuration.</p><pre><button class="copy">Copy</button><code>const { test, expect } = require('@playwright/test');
+
+test('API request fixture is available', async ({ request }) => {
+  const response = await request.get('/products');
+  expect(response.ok()).toBeTruthy();
+});</code></pre><pre><button class="copy">Copy</button><code>// playwright.config.js (CommonJS projects may use a different config syntax)
+use: {
+  baseURL: 'https://api.example.test',
+  extraHTTPHeaders: {
+    Accept: 'application/json'
+  }
+}</code></pre><p>With a configured baseURL, a relative path such as <code>/products</code> is resolved against it. Without baseURL, pass a full URL.</p></section>
+<section class="card" id="get"><span class="tag core">Foundation</span><h2>3. GET request – retrieve and validate data</h2><pre><button class="copy">Copy</button><code>const { test, expect } = require('@playwright/test');
+
+test('GET products returns a product list', async ({ request }) => {
+  const response = await request.get('/products');
+
+  expect(response.status()).toBe(200);
+  expect(response.ok()).toBeTruthy();
+
+  const body = await response.json();
+  expect(Array.isArray(body)).toBeTruthy();
+});</code></pre><p>Common response methods: <code>status()</code>, <code>statusText()</code>, <code>ok()</code>, <code>headers()</code>, <code>headerValue(name)</code>, <code>json()</code>, <code>text()</code> and <code>body()</code>. They are asynchronous where they read body content.</p></section>
+<section class="card" id="post"><span class="tag core">Foundation</span><h2>4. POST request – create a resource</h2><pre><button class="copy">Copy</button><code>test('POST creates a product review', async ({ request }) => {
+  const response = await request.post('/reviews', {
+    data: {
+      productId: 101,
+      rating: 5,
+      comment: 'Good product'
+    }
+  });
+
+  expect(response.status()).toBe(201);
+  const body = await response.json();
+  expect(body.productId).toBe(101);
+  expect(body.rating).toBe(5);
+});</code></pre><p><code>data</code> sends a request body. For JSON objects, Playwright serializes the data appropriately. Use the API contract to determine the expected status (often 201 for creation, but not always).</p><h3>Form-encoded data</h3><pre><button class="copy">Copy</button><code>const response = await request.post('/login', {
+  form: {
+    username: 'qa_user',
+    password: process.env.TEST_PASSWORD
+  }
+});</code></pre></section>
+<section class="card" id="methods"><span class="tag core">Foundation</span><h2>5. PUT, PATCH and DELETE</h2><pre><button class="copy">Copy</button><code>// PUT: commonly replaces the resource representation
+const putResponse = await request.put('/users/42', {
+  data: { name: 'Ronak', role: 'QA' }
+});
+expect(putResponse.status()).toBe(200);
+
+// PATCH: commonly applies a partial update
+const patchResponse = await request.patch('/users/42', {
+  data: { role: 'SDET' }
+});
+expect(patchResponse.ok()).toBeTruthy();
+
+// DELETE: expected status depends on the API contract
+const deleteResponse = await request.delete('/users/42');
+expect([200, 202, 204]).toContain(deleteResponse.status());</code></pre><p>Do not assume every API uses the same status codes. Read the API contract: DELETE may return 200 with a body, 202 for accepted asynchronous deletion, or 204 with no response body.</p></section>
+<section class="card" id="response"><span class="tag core">Core assertions</span><h2>6. Validate status, headers and JSON body</h2><pre><button class="copy">Copy</button><code>const response = await request.get('/users/42');
+expect(response.status()).toBe(200);
+expect(await response.headerValue('content-type')).toContain('application/json');
+
+const body = await response.json();
+expect(body.id).toBe(42);
+expect(body.name).toBeTruthy();
+expect(body).toHaveProperty('role');</code></pre><p><strong>Be precise with JSON shape:</strong> check whether the API returns an object, array, or a wrapper such as <code>{ data: [...] }</code>. Do not assume the response root is always an array.</p><pre><button class="copy">Copy</button><code>// Example when the response has a wrapper object
+const body = await response.json();
+expect(Array.isArray(body.products)).toBeTruthy();
+expect(body.products.length).toBeGreaterThan(0);
+expect(body.products[0]).toHaveProperty('id');</code></pre></section>
+<section class="card" id="params"><span class="tag core">Foundation</span><h2>7. Headers, query parameters, path parameters and request options</h2><pre><button class="copy">Copy</button><code>// Query parameters
+const response = await request.get('/products', {
+  params: {
+    category: 'books',
+    page: 1,
+    limit: 10
+  }
+});
+
+// Per-request headers
+const detail = await request.get('/profile', {
+  headers: {
+    Accept: 'application/json',
+    'X-Request-Source': 'playwright-tests'
+  }
+});
+
+// Path parameter is part of the URL path
+const user = await request.get('/users/42');</code></pre><table><tr><th>Parameter</th><th>Where it appears</th><th>Example</th></tr><tr><td>Path</td><td>Path identifies a resource</td><td><code>/users/42</code></td></tr><tr><td>Query</td><td>After <code>?</code> in URL</td><td><code>/users?page=2</code></td></tr><tr><td>Header</td><td>Request metadata</td><td><code>Authorization</code>, <code>Accept</code></td></tr><tr><td>Body</td><td>Payload sent with request</td><td>JSON object or form data</td></tr></table></section>
+<section class="card" id="auth"><span class="tag depth">Interview depth</span><h2>8. Authentication and secret management</h2><pre><button class="copy">Copy</button><code>const token = process.env.API_TOKEN;
+if (!token) throw new Error('API_TOKEN environment variable is missing');
+
+const response = await request.get('/account/profile', {
+  headers: {
+    Authorization: `Bearer ${token}`
+  }
+});
+expect(response.status()).toBe(200);</code></pre><p>Never hard-code real tokens, passwords, API keys or personal data in the repository. Supply them through environment variables or your CI secret store. A test token should have the minimum permissions needed.</p><div class="callout warn">A TypeScript type such as <code>string</code> does not prove a token exists. Check configuration at runtime. Do not print secret values in logs or attach them to reports.</div></section>
+<section class="card" id="context"><span class="tag depth">Important detail</span><h2>9. APIRequestContext, browser cookies and isolated contexts</h2><p>There are two patterns that are easy to confuse.</p><table><tr><th>Pattern</th><th>Cookie behavior</th><th>Use</th></tr><tr><td><code>page.request</code> or <code>page.context().request</code></td><td>Shares the BrowserContext cookie jar</td><td>API call using the browser's authenticated session</td></tr><tr><td><code>request.newContext()</code></td><td>Creates its own isolated cookie storage</td><td>Independent API session or token-based API testing</td></tr><tr><td>Built-in <code>request</code> test fixture</td><td>Managed isolated API context for the test</td><td>Most regular API tests</td></tr></table><pre><button class="copy">Copy</button><code>const { request } = require('@playwright/test');
+
+let apiContext;
+
+try {
+  apiContext = await request.newContext({
+    baseURL: 'https://api.example.test',
+    extraHTTPHeaders: { Accept: 'application/json' }
+  });
+
+  const response = await apiContext.get('/health');
+  console.log(response.status());
+} finally {
+  if (apiContext) await apiContext.dispose();
+}</code></pre><p>Dispose manually created contexts when finished. BrowserContext-associated requests share browser cookies; a standalone new context is isolated.</p></section>
+<section class="card" id="chaining"><span class="tag depth">Practical pattern</span><h2>10. API chaining – use one response in the next request</h2><pre><button class="copy">Copy</button><code>test('create then read a user', async ({ request }) => {
+  const createResponse = await request.post('/users', {
+    data: { name: 'API Test User' }
+  });
+  expect(createResponse.status()).toBe(201);
+
+  const createdUser = await createResponse.json();
+  const userId = createdUser.id;
+  expect(userId).toBeTruthy();
+
+  const getResponse = await request.get(`/users/${userId}`);
+  expect(getResponse.status()).toBe(200);
+
+  const fetchedUser = await getResponse.json();
+  expect(fetchedUser.name).toBe('API Test User');
+});</code></pre><p>Chaining validates relationships between operations. Use the ID returned by the create response rather than assuming a hard-coded ID.</p></section>
+<section class="card" id="ui-api"><span class="tag core">High-value Playwright pattern</span><h2>11. Combine API setup with UI validation</h2><p>Use API calls to create test data quickly, then verify the user-visible behavior through the browser. Another common pattern is to perform a UI action and use an API call to verify the persisted state.</p><pre><button class="copy">Copy</button><code>const { test, expect } = require('@playwright/test');
+
+test('user created by API appears in UI', async ({ request, page }) => {
+  const createResponse = await request.post('/api/users', {
+    data: { name: 'UI Verification User' }
+  });
+  expect(createResponse.status()).toBe(201);
+  const user = await createResponse.json();
+
+  await page.goto('/users');
+  await expect(page.getByText(user.name, { exact: true })).toBeVisible();
+
+  // Clean up test data if the test environment permits it.
+  const deleteResponse = await request.delete(`/api/users/${user.id}`);
+  expect([200, 202, 204]).toContain(deleteResponse.status());
+});</code></pre><p>This is a pattern example, not a ready-to-run test against a particular website. Replace endpoints, payloads, selectors and expected statuses with the application's actual contract.</p></section>
+<section class="card" id="data"><span class="tag depth">Reliability</span><h2>12. Test data isolation, cleanup and safe execution</h2><ul><li>Create unique test records when parallel tests may collide.</li><li>Keep test data separate from test logic and avoid personal or production data.</li><li>Clean up created records in teardown or a <code>finally</code> block when safe.</li><li>Do not run destructive DELETE/PUT requests against production systems without explicit authorization and test controls.</li><li>Make tests repeatable: a second run should not fail because the first run left data behind.</li><li>Respect rate limits and use bounded retries only when the API contract supports retrying.</li></ul><div class="callout warn">A test that creates shared static data can become flaky when multiple workers run at once. Use unique data, controlled workers, or isolated test environments.</div></section>
+<section class="card" id="debug"><span class="tag depth">Troubleshooting</span><h2>13. Common mistakes and how to resolve them</h2><details><summary>Forgot await before response.json()</summary><p><strong>Symptom:</strong> the test receives a Promise rather than a parsed object. <strong>Fix:</strong> use <code>const body = await response.json()</code>.</p></details><details><summary>Relative URL fails or hits wrong host</summary><p><strong>Cause:</strong> baseURL is missing or malformed. <strong>Fix:</strong> verify <code>use.baseURL</code> or pass a full URL; confirm slash/path joining.</p></details><details><summary>401 or 403 response</summary><p><strong>Cause:</strong> missing, expired or insufficient credentials; incorrect auth scheme; wrong environment. <strong>Fix:</strong> validate the token source and permissions without logging the secret.</p></details><details><summary>Expected 200 but got 201 or 204</summary><p><strong>Cause:</strong> incorrect test expectation. <strong>Fix:</strong> align assertions to the endpoint contract: creation may return 201; successful DELETE may return 204 with no body.</p></details><details><summary>Cannot parse response as JSON</summary><p><strong>Cause:</strong> server returned HTML/text, an empty body, or invalid JSON. <strong>Fix:</strong> inspect status, content-type and response.text() before assuming JSON.</p></details><details><summary>UI test cannot see data created by API</summary><p><strong>Possible cause:</strong> wrong environment, cache, async indexing, session mismatch or API fixture cookies not shared with the page. <strong>Fix:</strong> verify environment and persistence; use <code>page.request</code> when browser cookies must be shared; wait for the application's documented consistency behavior.</p></details></section>
+<section class="card" id="design"><span class="tag depth">Interview depth</span><h2>14. API test design and edge cases</h2><table><tr><th>Scenario</th><th>What to validate</th></tr><tr><td>Missing required field</td><td>Correct client error and field-level message</td></tr><tr><td>Invalid data type</td><td>Server rejects or handles type safely according to contract</td></tr><tr><td>Boundary values</td><td>Minimum, maximum, just below/above limits</td></tr><tr><td>Unknown resource ID</td><td>404 or contract-defined not-found response</td></tr><tr><td>Unauthorized request</td><td>401 when authentication is missing/invalid</td></tr><tr><td>Forbidden request</td><td>403 when caller is authenticated but lacks permission</td></tr><tr><td>Duplicate create</td><td>Idempotency/duplicate behavior matches contract</td></tr><tr><td>Large payload</td><td>Size limits, validation and controlled failure</td></tr><tr><td>Unexpected content type</td><td>Client handles non-JSON response without false assumptions</td></tr><tr><td>Slow / unstable service</td><td>Timeouts and retry rules are explicit; avoid blind retry loops</td></tr></table></section>
+<section class="card" id="interview"><span class="tag depth">Interview preparation</span><h2>15. Playwright API testing interview questions</h2>
+<details><summary>1. How does Playwright perform API testing?</summary><p>It uses APIRequestContext to send HTTP requests directly from Node.js and inspect APIResponse values. It can run API-only tests or support UI tests with setup and postcondition checks.</p></details>
+<details><summary>2. What is the request fixture?</summary><p>A built-in Playwright Test fixture that provides an APIRequestContext managed for a test. It can use project configuration such as baseURL and extraHTTPHeaders.</p></details>
+<details><summary>3. request fixture vs page.request?</summary><p>The test request fixture is an isolated API context. <code>page.request</code> is the request context associated with the page's BrowserContext and shares its cookies.</p></details>
+<details><summary>4. APIRequestContext vs APIResponse?</summary><p>APIRequestContext sends requests. APIResponse represents the result and exposes status, headers, body and related methods.</p></details>
+<details><summary>5. How do you validate a JSON response?</summary><p>Check status and content type, await <code>response.json()</code>, then assert required fields, types, values, array sizes and nested structure.</p></details>
+<details><summary>6. How do you authenticate an API request?</summary><p>Send the required Authorization header or configured credentials using a secret stored outside source control, typically an environment variable or CI secret.</p></details>
+<details><summary>7. How do you combine API and UI tests?</summary><p>Use API calls to create test state, interact with the UI and assert visible behavior, or perform UI actions and query the API to verify persistence.</p></details>
+<details><summary>8. How do you prevent test data collisions?</summary><p>Generate unique identifiers, isolate environments/data, avoid shared static records, and clean up created data.</p></details>
+<details><summary>9. Why might a DELETE response have no JSON body?</summary><p>It may return HTTP 204 No Content. Assert the status and do not call json() when there is no response body.</p></details>
+<details><summary>10. When should you use request.newContext()?</summary><p>When you need explicit control over a separate API session, such as isolated cookies, dedicated headers or lifecycle management. Dispose it when finished.</p></details>
+</section>
+<section class="card" id="quiz"><span class="tag core">Practice</span><h2>16. Quick knowledge check</h2><form id="quizForm">
+<div class="quizq"><b>1. Which Playwright API is used to send HTTP requests?</b><label><input type="radio" name="q1" value="a"> Locator</label><label><input type="radio" name="q1" value="b"> APIRequestContext</label><label><input type="radio" name="q1" value="c"> BrowserType</label></div>
+<div class="quizq"><b>2. How do you parse a JSON response?</b><label><input type="radio" name="q2" value="a"> response.json()</label><label><input type="radio" name="q2" value="b"> response.text.json</label><label><input type="radio" name="q2" value="c"> JSON.parse(response)</label></div>
+<div class="quizq"><b>3. Which context shares cookies with the BrowserContext?</b><label><input type="radio" name="q3" value="a"> A separately created request.newContext()</label><label><input type="radio" name="q3" value="b"> page.request</label></div>
+<div class="quizq"><b>4. Which status commonly indicates successful creation?</b><label><input type="radio" name="q4" value="a"> 201</label><label><input type="radio" name="q4" value="b"> 404</label><label><input type="radio" name="q4" value="c"> 500</label></div>
+<div class="quizq"><b>5. What should be done with a manually created APIRequestContext?</b><label><input type="radio" name="q5" value="a"> Leave it open forever</label><label><input type="radio" name="q5" value="b"> Dispose it when finished</label></div>
+<button class="btn" type="submit">Check answers</button><div class="result" id="quizResult" aria-live="polite"></div></form></section>
+<section class="card" id="checklist"><span class="tag core">Revision tracker</span><h2>17. Practical revision checklist</h2><p class="muted">Tick each item only after you have written or explained it yourself.</p><div class="checklist">
+<label class="check"><input type="checkbox"> Explain APIRequestContext</label><label class="check"><input type="checkbox"> Use the request fixture</label><label class="check"><input type="checkbox"> Create an isolated context</label><label class="check"><input type="checkbox"> Send GET and validate JSON</label><label class="check"><input type="checkbox"> Send POST with JSON data</label><label class="check"><input type="checkbox"> Send form-encoded data</label><label class="check"><input type="checkbox"> Test PUT, PATCH and DELETE</label><label class="check"><input type="checkbox"> Validate status and headers</label><label class="check"><input type="checkbox"> Use query and path parameters</label><label class="check"><input type="checkbox"> Handle bearer token securely</label><label class="check"><input type="checkbox"> Chain create then read</label><label class="check"><input type="checkbox"> Combine API setup with UI</label><label class="check"><input type="checkbox"> Clean up created test data</label><label class="check"><input type="checkbox"> Debug 401, 404, 500 and parsing errors</label></div></section>
+<section class="card"><h2>Official Playwright references</h2><ul><li><a href="https://playwright.dev/docs/api-testing" target="_blank" rel="noopener">Playwright: API testing</a></li><li><a href="https://playwright.dev/docs/api/class-apirequestcontext" target="_blank" rel="noopener">APIRequestContext API reference</a></li><li><a href="https://playwright.dev/docs/api/class-apirequest" target="_blank" rel="noopener">APIRequest and newContext()</a></li><li><a href="https://playwright.dev/docs/test-fixtures" target="_blank" rel="noopener">Playwright Test fixtures</a></li><li><a href="https://playwright.dev/docs/test-typescript" target="_blank" rel="noopener">Playwright with TypeScript</a></li></ul><p class="muted">Code uses generic sample endpoints. Replace URLs, request bodies, authentication and expected status codes with the API's current contract before executing.</p></section>
+</main></div><footer class="footer">QA Automation Learning Hub · Playwright API Testing Revision</footer>
+<script>
+document.querySelectorAll('pre').forEach(pre=>{const b=pre.querySelector('.copy');if(b)b.addEventListener('click',async()=>{await navigator.clipboard.writeText(pre.querySelector('code').innerText);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)})});
+const search=document.getElementById('search');search.addEventListener('input',()=>{const q=search.value.toLowerCase();document.querySelectorAll('.card').forEach(card=>card.style.display=card.innerText.toLowerCase().includes(q)?'':'none')});
+document.getElementById('quizForm').addEventListener('submit',e=>{e.preventDefault();const answers={q1:'b',q2:'a',q3:'b',q4:'a',q5:'b'};let score=0;Object.entries(answers).forEach(([q,a])=>{if(document.querySelector(`input[name="${q}"]:checked`)?.value===a)score++});document.getElementById('quizResult').textContent=`You scored ${score} / 5. ${score===5?'Excellent!':score>=3?'Good progress — review the missed concepts.':'Revisit the foundations and try again.'}`});
+</script></body></html>
