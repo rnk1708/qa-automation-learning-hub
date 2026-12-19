@@ -40,7 +40,7 @@ The source repository documents **33 test cases across four application modules*
 
 The framework repository includes page objects, custom fixtures, hooks, reusable utilities, JSON and Excel test data, Playwright HTML and Allure reporting configuration, browser project configuration, and a Jenkinsfile.
 
-**Execution note:** The 33 figure represents documented test coverage, not a claim that every test currently passes. The project uses a public demo application whose availability and data can change. Four Admin cases are marked with Playwright's `test.fixme`; consult the source repository README for the latest documented execution status and known limitations.
+**Latest recorded full-suite result (19 December 2026):** Chromium — **28 passed, 1 failed, 4 skipped** (33 total), in 11.2 minutes. The one reported failure was **L01 – Verify Login Page Availability**. Four Admin cases are marked with Playwright's `test.fixme` and were intentionally skipped. This is the final recorded result for the current framework baseline; it is not a 100% pass. The project uses a public demo application whose availability and data can change. See the [source repository README](https://github.com/rnk1708/OrangeHRM-Playwright-Automation#latest-recorded-full-suite-result) for the complete execution record.
 
 ## Repository Structure
 
