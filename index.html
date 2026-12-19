@@ -3,66 +3,489 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ronak Maheria's QA Automation Learning Hub: Java, JavaScript, TypeScript, Selenium, TestNG, Cucumber, API testing and Playwright learning guides and practical projects.">
-<title>QA Automation Learning Hub | Ronak Maheria</title>
+<meta name="description" content="Ronak Maheria's QA Automation Learning Hub — structured revision guides, practical automation work and interview-focused references across Java, JavaScript, Selenium, Playwright, test frameworks and API testing.">
+<meta name="theme-color" content="#f4f5f7">
+<meta property="og:title" content="QA Automation Learning Hub | Ronak Maheria">
+<meta property="og:description" content="A practical learning library and automation project portfolio.">
+<meta property="og:type" content="website">
+<title>QA Automation Learning Hub — Ronak Maheria</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2b;--panel2:#172238;--line:#29364e;--text:#edf3ff;--muted:#a8b5cc;--blue:#83b6ff;--green:#75ddb0;--purple:#c3a3ff;--teal:#7ce2dd;--amber:#ffcc80}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1a2b4b 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:36px 22px 64px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:58px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.02em}.mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#3977c9,#21a58e);font-weight:900;color:white}.nav{display:flex;gap:18px;color:var(--muted);font-size:14px}.nav a:hover,.link:hover{color:var(--blue)}.hero{max-width:800px;margin-bottom:36px}.eyebrow{color:var(--green);font-size:12px;text-transform:uppercase;letter-spacing:.17em;font-weight:750}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.06;letter-spacing:-.045em;margin:13px 0 18px}.hero p{color:var(--muted);font-size:18px;max-width:720px;margin:0}.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}.chip{border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-size:12px;color:#c5d2e7;background:#101a2d}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:44px 0 17px}.section-head h2{font-size:23px;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:4px 0 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{display:flex;flex-direction:column;min-height:230px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,rgba(24,37,60,.96),rgba(16,24,40,.98));transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-3px);border-color:#6384b8}.icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:22px;margin-bottom:16px;background:#1e3555}.card h3{font-size:20px;margin:0 0 8px}.card p{color:var(--muted);font-size:14px;margin:0 0 18px}.meta{font-size:12px;color:#91a6c5;margin-top:auto}.open{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:14px;font-weight:700;margin-top:15px}.note{margin-top:24px;padding:18px 20px;border:1px solid var(--line);border-radius:15px;background:#111b2d;color:var(--muted);font-size:14px}.note strong{color:var(--text)}.footer{border-top:1px solid var(--line);margin-top:55px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:13px}.footer a{color:var(--blue)}
-@media(max-width:700px){.top{align-items:flex-start;flex-direction:column;margin-bottom:42px}.nav{flex-wrap:wrap}.grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.footer{flex-direction:column}}
+:root{
+  color-scheme:light;
+  --paper:#f4f5f7;
+  --surface:#ffffff;
+  --surface-soft:#f8f9fb;
+  --ink:#17202c;
+  --ink-2:#344153;
+  --muted:#697586;
+  --muted-2:#8792a1;
+  --line:#dfe3e8;
+  --line-strong:#cdd4dc;
+  --blue:#2457d6;
+  --blue-dark:#153d9d;
+  --blue-soft:#edf2ff;
+  --teal:#117b75;
+  --teal-soft:#eaf6f4;
+  --gold:#9a6a1d;
+  --gold-soft:#fbf4e7;
+  --shadow:0 18px 48px rgba(27,39,57,.08);
+  --shadow-sm:0 6px 20px rgba(27,39,57,.06);
+  --radius:22px;
+  --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:40;background:rgba(250,251,252,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(205,212,220,.78)}
+.header-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;min-width:230px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--ink);display:grid;place-items:center;color:white;font-size:12px;font-weight:850;letter-spacing:-.06em;box-shadow:0 5px 12px rgba(23,32,44,.16)}
+.brand-copy{display:flex;flex-direction:column;line-height:1.12}
+.brand-copy strong{font-size:13px;letter-spacing:.11em;font-weight:850}
+.brand-copy span{font-size:10px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:5px}
+.nav{display:flex;align-items:center;gap:26px;color:var(--ink-2);font-size:13px;font-weight:650}
+.nav a{transition:color .2s}
+.nav a:hover{color:var(--blue)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.header-link{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);font-size:12px;font-weight:750;transition:.2s}
+.header-link:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
+.header-link.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.header-link.primary:hover{background:var(--blue-dark)}
+.menu-toggle{display:none;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 11px;color:var(--ink)}
+.hero{padding:72px 0 50px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(330px,.84fr);gap:54px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--blue);font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--blue)}
+.hero h1{font-size:clamp(42px,5.7vw,72px);letter-spacing:-.065em;line-height:1.02;max-width:780px;margin:22px 0 22px;font-weight:760}
+.hero h1 span{color:var(--blue)}
+.hero-copy{font-size:17px;line-height:1.75;color:var(--ink-2);max-width:690px;margin:0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line-strong);border-radius:999px;padding:13px 18px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:750;transition:transform .2s,border-color .2s,background .2s}
+.button:hover{transform:translateY(-2px);border-color:var(--blue)}
+.button.primary{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 8px 18px rgba(36,87,214,.18)}
+.button.primary:hover{background:var(--blue-dark)}
+.hero-meta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:34px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.system-card{position:relative;background:#172333;color:#f5f7fb;border-radius:26px;padding:25px;min-height:390px;overflow:hidden;box-shadow:0 28px 60px rgba(20,32,50,.2)}
+.system-card:before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,.1);right:-120px;top:-140px}
+.system-card:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.08);right:-78px;top:-100px}
+.system-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;color:#aeb9c8;font-size:10px;letter-spacing:.14em;font-weight:800;text-transform:uppercase}
+.live-mark{display:inline-flex;align-items:center;gap:7px;color:#a9e0d5;letter-spacing:.08em}
+.live-mark i{width:6px;height:6px;border-radius:50%;background:#69c8aa;box-shadow:0 0 0 4px rgba(105,200,170,.12)}
+.system-title{position:relative;z-index:1;margin:35px 0 22px;font-size:22px;letter-spacing:-.035em;font-weight:680}
+.flow{position:relative;z-index:1;display:grid;grid-template-columns:1fr 28px 1fr;align-items:center;gap:10px}
+.flow-node{min-height:82px;padding:14px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:rgba(255,255,255,.055)}
+.flow-node small{display:block;color:#9babc0;font-size:9px;text-transform:uppercase;letter-spacing:.13em;font-weight:800;margin-bottom:7px}
+.flow-node strong{font-size:13px;font-weight:700;display:block;line-height:1.35}
+.flow-arrow{color:#7d9dea;text-align:center;font-size:19px}
+.flow-bottom{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin-top:13px;color:#b8c4d4;font-size:11px}
+.flow-bottom:before{content:"";height:1px;width:18px;background:#6583cb}
+.system-foot{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.12);margin-top:26px;padding-top:16px;display:flex;justify-content:space-between;gap:12px;color:#9facc0;font-size:10px}
+.system-foot strong{color:#e5ebf4;font-weight:700}
+.metrics{border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);display:grid;grid-template-columns:repeat(4,1fr);margin-top:24px}
+.metric{padding:20px 22px;border-right:1px solid var(--line)}
+.metric:first-child{padding-left:0}
+.metric:last-child{border-right:0}
+.metric strong{display:block;font-size:27px;line-height:1.15;letter-spacing:-.05em;font-weight:760}
+.metric span{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.section{padding:78px 0}
+.section + .section{border-top:1px solid var(--line)}
+.section-kicker{font-size:10px;font-weight:850;letter-spacing:.17em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.section-heading h2{font-size:clamp(30px,3.3vw,43px);letter-spacing:-.055em;line-height:1.08;margin:0;font-weight:750}
+.section-heading p{max-width:460px;margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.project-feature{background:#172333;border-radius:26px;padding:34px;color:#f7f9fc;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:34px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.project-feature:after{content:"";position:absolute;width:390px;height:390px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-130px;top:-210px;pointer-events:none}
+.project-label{display:inline-flex;align-items:center;gap:8px;color:#a6c1ff;font-size:10px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+.project-label:before{content:"";height:1px;width:20px;background:#83a6ff}
+.project-feature h3{font-size:clamp(27px,3vw,38px);line-height:1.1;letter-spacing:-.05em;margin:17px 0 13px;max-width:660px}
+.project-feature .lead{color:#bdc8d6;font-size:14px;line-height:1.75;max-width:690px;margin:0}
+.tech-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tech-pills span{font-size:10px;font-weight:750;color:#d2dbea;border:1px solid rgba(255,255,255,.16);padding:6px 9px;border-radius:999px}
+.project-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}
+.project-actions .button{border-color:rgba(255,255,255,.2);background:transparent;color:#f6f8fc}
+.project-actions .button.primary{background:#eaf0ff;color:#172333;border-color:#eaf0ff}
+.project-side{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.project-stat{padding:17px 18px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.045);border-radius:15px}
+.project-stat strong{display:block;font-size:29px;line-height:1.1;letter-spacing:-.05em}
+.project-stat span{display:block;color:#aebacc;font-size:11px;margin-top:5px}
+.module-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px}
+.module{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.07);color:#d9e1ec;font-size:11px;display:flex;justify-content:space-between;gap:8px}
+.module b{color:#fff}
+.project-disclaimer{margin-top:14px;color:#9eacbf;font-size:10px;line-height:1.6}
+.guides-section{background:var(--surface)}
+.guide-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:0 0 26px}
+.filters{display:flex;flex-wrap:wrap;gap:7px}
+.filter{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);padding:8px 12px;font-size:11px;font-weight:750;transition:.2s}
+.filter:hover{border-color:var(--blue);color:var(--blue)}
+.filter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:white}
+.search-wrap{position:relative;min-width:min(100%,260px);flex:0 1 300px}
+.search-wrap input{width:100%;border:1px solid var(--line);border-radius:999px;background:var(--surface-soft);padding:10px 15px 10px 38px;font-size:12px;color:var(--ink);outline:none}
+.search-wrap input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,87,214,.09)}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted-2);font-size:14px;pointer-events:none}
+.guide-group{margin-top:35px}
+.group-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.group-number{font:800 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue);background:var(--blue-soft);padding:8px;border-radius:8px}
+.group-head h3{font-size:13px;letter-spacing:.02em;margin:0;font-weight:800}
+.group-head p{font-size:11px;color:var(--muted);margin:0 0 0 auto}
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.guide-card{min-height:240px;display:flex;flex-direction:column;padding:21px;border:1px solid var(--line);border-radius:17px;background:var(--surface);transition:transform .2s,border-color .2s,box-shadow .2s}
+.guide-card:hover{transform:translateY(-3px);border-color:#aebfe8;box-shadow:var(--shadow-sm)}
+.guide-card[hidden]{display:none}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.card-code{height:35px;min-width:35px;padding:0 9px;border-radius:10px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);font:850 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.02em}
+.card-type{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:850;color:var(--muted-2)}
+.guide-card h4{font-size:18px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px;font-weight:740}
+.guide-card p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.guide-bottom{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.guide-tags{font-size:9px;color:var(--muted-2);font-weight:700}
+.guide-link{font-size:11px;color:var(--blue);font-weight:800;white-space:nowrap}
+.empty-state{display:none;padding:30px;border:1px dashed var(--line-strong);border-radius:15px;text-align:center;color:var(--muted);font-size:13px}
+.empty-state.show{display:block}
+.workflow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.workflow-card{padding:23px;border:1px solid var(--line);border-radius:17px;background:var(--surface)}
+.workflow-card .step{font:800 10px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue)}
+.workflow-card h3{font-size:16px;letter-spacing:-.025em;margin:12px 0 7px}
+.workflow-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.about-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;padding:34px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
+.about-title{font-size:28px;letter-spacing:-.05em;line-height:1.1;margin:0}
+.about-copy{color:var(--ink-2);font-size:13px;line-height:1.85;margin:0}
+.about-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.about-meta a{font-size:11px;font-weight:750;color:var(--blue)}
+.site-footer{background:#172333;color:#d9e2ee;padding:34px 0 28px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.footer-brand{font-size:12px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.footer-note{color:#9eacbf;font-size:10px;margin-top:5px}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{font-size:11px;color:#c4d0df}
+.footer-links a:hover{color:#fff}
+.back-top{position:fixed;right:22px;bottom:22px;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.94);box-shadow:var(--shadow-sm);color:var(--ink);font-size:16px;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;z-index:30}
+.back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+@media(max-width:1000px){
+  .hero-grid{grid-template-columns:1fr;gap:35px}
+  .system-card{max-width:620px}
+  .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-feature{grid-template-columns:1fr}
+  .project-side{display:grid;grid-template-columns:1fr 1fr}
+  .project-side .module-list{grid-column:1/-1}
+  .about-panel{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:720px){
+  .container{width:min(100% - 32px,var(--max))}
+  .header-inner{height:66px}
+  .brand{min-width:0}
+  .nav{display:none;position:absolute;left:16px;right:16px;top:65px;padding:17px;background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:15px}
+  .nav.open{display:flex}
+  .header-actions .header-link:not(.primary){display:none}
+  .menu-toggle{display:inline-flex}
+  .hero{padding:50px 0 36px}
+  .hero-grid{gap:28px}
+  .hero h1{font-size:clamp(39px,11vw,58px)}
+  .hero-copy{font-size:14px}
+  .hero-meta{gap:12px}
+  .system-card{padding:20px;min-height:auto}
+  .system-title{margin:28px 0 17px}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .metric{padding:16px;border-bottom:1px solid var(--line)}
+  .metric:first-child{padding-left:16px}
+  .metric:nth-child(2){border-right:0}
+  .metric:nth-child(3){border-bottom:0}
+  .metric:nth-child(4){border-right:0;border-bottom:0}
+  .metric strong{font-size:24px}
+  .section{padding:55px 0}
+  .section-heading{display:block}
+  .section-heading p{margin-top:12px}
+  .guide-grid{grid-template-columns:1fr}
+  .guide-card{min-height:205px}
+  .group-head{align-items:flex-start;flex-wrap:wrap}
+  .group-head p{width:100%;margin-left:40px}
+  .guide-toolbar{align-items:stretch}
+  .search-wrap{flex-basis:100%}
+  .project-feature{padding:24px;border-radius:20px}
+  .project-side{grid-template-columns:1fr 1fr}
+  .workflow-grid{grid-template-columns:1fr}
+  .about-panel{padding:24px}
+  .footer-inner{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="./"><span class="mark">QA</span><span>QA AUTOMATION HUB</span></a>
-    <nav class="nav" aria-label="Main navigation"><a href="#guides">Learning guides</a><a href="#projects">Featured project</a><a href="https://github.com/rnk1708/qa-automation-learning-hub" target="_blank" rel="noopener">GitHub repository ↗</a></nav>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="eyebrow">Learning · Practising · Revising</div>
-      <h1>Build strong foundations.<br>Automate with confidence.</h1>
-      <p>A practical QA automation learning library covering programming, UI automation, test frameworks, API testing and Playwright automation. Use the guides to learn concepts, practise code, troubleshoot common failures and prepare for technical interviews.</p>
-      <div class="chips"><span class="chip">Beginner to advanced</span><span class="chip">Interactive revision</span><span class="chip">Code examples</span><span class="chip">Interview preparation</span></div>
-    </section>
-    <section id="guides">
-      <div class="section-head"><div><h2>Learning & revision guides</h2><p>Choose a subject to open its dedicated guide.</p></div></div>
-      <div class="grid">
-        <a class="card" href="guides/java/">
-          <div class="icon" style="color:var(--amber)">☕</div><h3>Java Programming</h3><p>Core syntax, control flow, methods, arrays, strings, OOP, collections, exception handling and coding practice.</p><div class="meta">Fundamentals · OOP · Interview questions</div><span class="open">Open Java guide <span>→</span></span>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="QA Automation Learning Hub home">
+      <span class="brand-mark">QA/</span>
+      <span class="brand-copy"><strong>QUALITY ENGINEERING</strong><span>Learning hub · Ronak Maheria</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="#learning">Learning paths</a>
+      <a href="#featured">Featured work</a>
+      <a href="#approach">How to use</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-link" href="https://github.com/rnk1708/qa-automation-learning-hub" target="_blank" rel="noopener">Source repository ↗</a>
+      <a class="header-link primary" href="#learning">Explore guides <span aria-hidden="true">→</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">A practical knowledge base for software testing</div>
+        <h1>Understand the system.<br><span>Engineer the confidence.</span></h1>
+        <p class="hero-copy">A structured learning and project portfolio across programming, UI automation, test frameworks and API quality. Built to make concepts easier to revisit, code easier to reproduce, and technical decisions easier to explain.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#learning">Explore the learning library <span aria-hidden="true">→</span></a>
+          <a class="button" href="#featured">View featured project</a>
+        </div>
+        <div class="hero-meta">
+          <span><i class="dot"></i> Seven focused learning guides</span>
+          <span><i class="dot"></i> Practical automation work</span>
+          <span><i class="dot"></i> Interview-oriented revision</span>
+        </div>
+      </div>
+      <aside class="system-card" aria-label="Quality engineering workflow illustration">
+        <div class="system-top"><span>Automation workflow</span><span class="live-mark"><i></i> Structured practice</span></div>
+        <div class="system-title">From specification to evidence.</div>
+        <div class="flow">
+          <div class="flow-node"><small>01 · Define</small><strong>Test design<br>& requirements</strong></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><small>02 · Build</small><strong>Reusable test<br>automation</strong></div>
+          <div class="flow-node"><small>03 · Validate</small><strong>UI and API<br>behaviour</strong></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><small>04 · Report</small><strong>Results, defects<br>& evidence</strong></div>
+        </div>
+        <div class="flow-bottom">A repeatable engineering loop — not just a collection of test scripts.</div>
+        <div class="system-foot"><span>FOCUS AREAS</span><strong>Code · Coverage · Reliability</strong></div>
+      </aside>
+    </div>
+
+    <div class="metrics" aria-label="Learning hub overview">
+      <div class="metric"><strong>07</strong><span>Interactive learning guides</span></div>
+      <div class="metric"><strong>01</strong><span>Featured practical project</span></div>
+      <div class="metric"><strong>04</strong><span>OrangeHRM modules documented</span></div>
+      <div class="metric"><strong>33</strong><span>OrangeHRM test cases documented</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-heading">
+      <div><div class="section-kicker">Selected practical work</div><h2>Where the learning<br>becomes implementation.</h2></div>
+      <p>A closer look at a Playwright UI automation project, including its structure, test coverage, reusable components and known limitations.</p>
+    </div>
+    <article class="project-feature">
+      <div>
+        <div class="project-label">Featured project · UI automation</div>
+        <h3>OrangeHRM — Playwright Automation Framework</h3>
+        <p class="lead">A JavaScript-based automation project built around Playwright Test and the Page Object Model. The repository documents modular test coverage, reusable fixtures and hooks, test-data utilities, and reporting configuration.</p>
+        <div class="tech-pills">
+          <span>Playwright Test</span><span>JavaScript</span><span>Page Object Model</span><span>Fixtures & Hooks</span><span>JSON / Excel</span><span>HTML / Allure</span>
+        </div>
+        <div class="project-actions">
+          <a class="button primary" href="projects/playwright-projects/orangehrm/">Explore project case study ↗</a>
+          <a class="button" href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation" target="_blank" rel="noopener">View source on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-side">
+        <div class="project-stat"><strong>33</strong><span>Documented test cases across four modules</span></div>
+        <div class="project-stat"><strong>4</strong><span>Login · Admin · Recruitment · My Info</span></div>
+        <div class="module-list">
+          <div class="module"><span>Login</span><b>10</b></div>
+          <div class="module"><span>Admin</span><b>7</b></div>
+          <div class="module"><span>Recruitment</span><b>6</b></div>
+          <div class="module"><span>My Info</span><b>10</b></div>
+        </div>
+        <p class="project-disclaimer">Coverage counts describe documented test cases, not a claim that every test currently passes. The project uses a public demo application; see the case study and source README for execution notes and known limitations.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section guides-section" id="learning">
+  <div class="container">
+    <div class="section-heading">
+      <div><div class="section-kicker">The learning library</div><h2>Build depth across<br>the testing stack.</h2></div>
+      <p>Choose a learning path, search for a concept, or filter by subject. Each guide is a standalone reference with explanations, examples and interview-focused revision.</p>
+    </div>
+    <div class="guide-toolbar">
+      <div class="filters" role="group" aria-label="Filter learning guides">
+        <button class="filter" data-filter="all" aria-pressed="true" type="button">All guides</button>
+        <button class="filter" data-filter="programming" aria-pressed="false" type="button">Programming</button>
+        <button class="filter" data-filter="ui" aria-pressed="false" type="button">UI automation</button>
+        <button class="filter" data-filter="frameworks" aria-pressed="false" type="button">Frameworks</button>
+        <button class="filter" data-filter="api" aria-pressed="false" type="button">API testing</button>
+      </div>
+      <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="guideSearch" placeholder="Search guides or topics…" aria-label="Search learning guides"></label>
+    </div>
+
+    <div class="guide-group">
+      <div class="group-head"><span class="group-number">01</span><h3>Programming foundations</h3><p>Language skills for writing maintainable automation.</p></div>
+      <div class="guide-grid">
+        <a class="guide-card" data-category="programming" href="guides/java/">
+          <div class="card-top"><span class="card-code">JAVA</span><span class="card-type">Programming</span></div>
+          <h4>Java Programming</h4><p>Core syntax, control flow, methods, arrays, strings, OOP, collections, exception handling and coding practice.</p>
+          <div class="guide-bottom"><span class="guide-tags">Fundamentals · OOP · Collections</span><span class="guide-link">Open guide ↗</span></div>
         </a>
-        <a class="card" href="guides/javascript-typescript/">
-          <div class="icon" style="color:var(--amber)">JS / TS</div><h3>JavaScript + TypeScript</h3><p>JavaScript fundamentals, ES6+, functions, scope, arrays, objects, classes, promises, async/await and TypeScript types, interfaces and generics.</p><div class="meta">Programming foundations · Async JavaScript · Type-safe automation</div><span class="open">Open JavaScript + TypeScript guide <span>→</span></span>
-        </a>
-        <a class="card" href="guides/selenium/">
-          <div class="icon" style="color:var(--green)">◎</div><h3>Selenium WebDriver</h3><p>Browser automation, locators, waits, WebElements, alerts, windows, frames, Actions, JavaScriptExecutor and debugging.</p><div class="meta">UI automation · Practical examples · Edge cases</div><span class="open">Open Selenium guide <span>→</span></span>
-        </a>
-        <a class="card" href="guides/testng-cucumber/">
-          <div class="icon" style="color:var(--purple)">⌘</div><h3>TestNG & Cucumber</h3><p>Test execution, annotations, XML suites, assertions, Gherkin, feature files, step definitions, hooks, runners and data-driven scenarios.</p><div class="meta">Test frameworks · BDD · Maven</div><span class="open">Open TestNG & Cucumber guide <span>→</span></span>
-        </a>
-        <a class="card" href="guides/api-testing/">
-          <div class="icon" style="color:var(--teal)">⇄</div><h3>API Testing</h3><p>HTTP and REST fundamentals, JSON, Postman collections and scripts, Rest Assured, requests, response parsing and validation.</p><div class="meta">Postman · Rest Assured · JSONPath</div><span class="open">Open API testing guide <span>→</span></span>
-        </a>
-        <a class="card" href="guides/playwright/">
-          <div class="icon" style="color:var(--blue)">PW</div><h3>Playwright Automation</h3><p>JavaScript and TypeScript, locators, assertions, UI controls, Page Object Model, fixtures, hooks, test data, reporting and debugging.</p><div class="meta">Playwright Test · JavaScript · TypeScript · Framework design</div><span class="open">Open Playwright guide <span>→</span></span>
-        </a>
-        <a class="card" href="guides/playwright-api/">
-          <div class="icon" style="color:var(--teal)">API</div><h3>Playwright API Testing</h3><p>APIRequestContext, request fixtures, HTTP methods, headers, authentication, JSON response validation, API chaining and UI/API integration.</p><div class="meta">APIRequestContext · Request fixtures · API automation</div><span class="open">Open Playwright API guide <span>→</span></span>
+        <a class="guide-card" data-category="programming" href="guides/javascript-typescript/">
+          <div class="card-top"><span class="card-code">JS / TS</span><span class="card-type">Programming</span></div>
+          <h4>JavaScript + TypeScript</h4><p>ES6+, functions, scope, arrays, objects, classes, promises, async/await, types, interfaces and generics.</p>
+          <div class="guide-bottom"><span class="guide-tags">Language core · Async · Types</span><span class="guide-link">Open guide ↗</span></div>
         </a>
       </div>
-    </section>
-        <section id="projects">
-      <div class="section-head"><div><h2>Featured practical project</h2><p>Explore an applied automation project alongside the learning guides.</p></div></div>
-      <a class="card" href="projects/playwright-projects/orangehrm/" style="max-width:100%;min-height:190px">
-        <div class="icon" style="color:var(--green)">OH</div><h3>OrangeHRM – Playwright Automation Framework</h3>
-        <p>A JavaScript and Playwright UI automation project using Page Object Model, custom fixtures, hooks, reusable utilities, JSON and Excel test data, and configured HTML/Allure reporting.</p>
-        <div class="meta">33 documented test cases · Login · Admin · Recruitment · My Info</div>
-        <span class="open">View OrangeHRM project case study <span>→</span></span>
-      </a>
-    </section>
-    <div class="note"><strong>How to use this hub:</strong> Start with the fundamentals, follow the practical examples in your IDE or API client, then use the interview questions and checklists to test your understanding. Topics labelled as additional coverage are included to extend beyond the classroom notes.</div>
-  </main>
-  <footer class="footer"><span>Maintained by Ronak Maheria · QA Automation Learning Hub</span><a href="https://github.com/rnk1708/qa-automation-learning-hub" target="_blank" rel="noopener">View source on GitHub ↗</a></footer>
-</div>
+    </div>
+
+    <div class="guide-group">
+      <div class="group-head"><span class="group-number">02</span><h3>UI automation</h3><p>Browser interaction, reliability and automation design.</p></div>
+      <div class="guide-grid">
+        <a class="guide-card" data-category="ui" href="guides/selenium/">
+          <div class="card-top"><span class="card-code">SEL</span><span class="card-type">UI automation</span></div>
+          <h4>Selenium WebDriver</h4><p>Browser control, locators, XPath, waits, WebElements, alerts, windows, frames, Actions, JavaScriptExecutor and debugging.</p>
+          <div class="guide-bottom"><span class="guide-tags">Java · Browser automation</span><span class="guide-link">Open guide ↗</span></div>
+        </a>
+        <a class="guide-card" data-category="ui" href="guides/playwright/">
+          <div class="card-top"><span class="card-code">PW</span><span class="card-type">UI automation</span></div>
+          <h4>Playwright Automation</h4><p>Locators, assertions, UI controls, Page Object Model, fixtures, hooks, browser contexts, reporting and debugging.</p>
+          <div class="guide-bottom"><span class="guide-tags">JavaScript · TypeScript · POM</span><span class="guide-link">Open guide ↗</span></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="guide-group">
+      <div class="group-head"><span class="group-number">03</span><h3>Test frameworks & BDD</h3><p>Organising, executing and explaining test suites.</p></div>
+      <div class="guide-grid">
+        <a class="guide-card" data-category="frameworks" href="guides/testng-cucumber/">
+          <div class="card-top"><span class="card-code">TNG / BDD</span><span class="card-type">Test frameworks</span></div>
+          <h4>TestNG + Cucumber</h4><p>Annotations, XML suites, assertions, DataProvider, Gherkin, feature files, step definitions, hooks, runners and data-driven scenarios.</p>
+          <div class="guide-bottom"><span class="guide-tags">TestNG · Cucumber · Maven</span><span class="guide-link">Open guide ↗</span></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="guide-group">
+      <div class="group-head"><span class="group-number">04</span><h3>API quality & automation</h3><p>Validate application behaviour beyond the user interface.</p></div>
+      <div class="guide-grid">
+        <a class="guide-card" data-category="api" href="guides/api-testing/">
+          <div class="card-top"><span class="card-code">REST</span><span class="card-type">API testing</span></div>
+          <h4>Postman + REST Assured</h4><p>HTTP and REST fundamentals, JSON, Postman collections and scripts, Rest Assured requests, JSONPath and response validation.</p>
+          <div class="guide-bottom"><span class="guide-tags">Postman · Java · JSONPath</span><span class="guide-link">Open guide ↗</span></div>
+        </a>
+        <a class="guide-card" data-category="api" href="guides/playwright-api/">
+          <div class="card-top"><span class="card-code">PW API</span><span class="card-type">API automation</span></div>
+          <h4>Playwright API Testing</h4><p>APIRequestContext, request fixtures, HTTP methods, headers, authentication, JSON assertions, API chaining and UI/API integration.</p>
+          <div class="guide-bottom"><span class="guide-tags">APIRequestContext · Node.js</span><span class="guide-link">Open guide ↗</span></div>
+        </a>
+      </div>
+    </div>
+    <div class="empty-state" id="emptyState">No guides match that search. Try another keyword or choose “All guides”.</div>
+  </div>
+</section>
+
+<section class="section" id="approach">
+  <div class="container">
+    <div class="section-heading">
+      <div><div class="section-kicker">A useful way to work through the material</div><h2>Read less passively.<br>Practise more deliberately.</h2></div>
+      <p>The guides are designed to support a repeatable learning loop: understand the idea, reproduce the code, investigate failure, then explain the reasoning.</p>
+    </div>
+    <div class="workflow-grid">
+      <article class="workflow-card"><span class="step">STEP 01</span><h3>Understand the concept</h3><p>Start with the definition, when to use it, and how it fits into the wider testing workflow.</p></article>
+      <article class="workflow-card"><span class="step">STEP 02</span><h3>Reproduce the example</h3><p>Run the sample in your IDE, browser or API client. Change inputs and observe the behaviour.</p></article>
+      <article class="workflow-card"><span class="step">STEP 03</span><h3>Explain and troubleshoot</h3><p>Use edge cases and interview questions to practise explaining trade-offs, failure causes and fixes.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-panel">
+      <div><div class="section-kicker">About this resource</div><h2 class="about-title">A learning record.<br>A practical portfolio.</h2></div>
+      <div>
+        <p class="about-copy">I'm Ronak Maheria. This hub brings together structured revision material and practical automation work across Java, JavaScript, TypeScript, Selenium, Playwright, TestNG, Cucumber and API testing. It is maintained as a reference for continued learning, hands-on practice and technical interview preparation.</p>
+        <div class="about-meta">
+          <a href="https://github.com/rnk1708" target="_blank" rel="noopener">GitHub profile ↗</a>
+          <a href="https://github.com/rnk1708/qa-automation-learning-hub" target="_blank" rel="noopener">Repository source ↗</a>
+          <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation" target="_blank" rel="noopener">OrangeHRM project ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><div class="footer-brand">Quality Engineering · Learning Hub</div><div class="footer-note">Maintained by Ronak Maheria · Learning notes and project work</div></div>
+    <div class="footer-links"><a href="#learning">Learning paths</a><a href="#featured">Featured work</a><a href="https://github.com/rnk1708/qa-automation-learning-hub" target="_blank" rel="noopener">GitHub repository ↗</a></div>
+  </div>
+</footer>
+<a class="back-top" id="backTop" href="#top" aria-label="Back to top">↑</a>
+<script>
+(function(){
+  var search=document.getElementById("guideSearch");
+  var filters=Array.prototype.slice.call(document.querySelectorAll(".filter"));
+  var cards=Array.prototype.slice.call(document.querySelectorAll(".guide-card"));
+  var groups=Array.prototype.slice.call(document.querySelectorAll(".guide-group"));
+  var empty=document.getElementById("emptyState");
+  var activeFilter="all";
+
+  function applyFilters(){
+    var term=(search.value||"").trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var category=card.getAttribute("data-category");
+      var matchesCategory=activeFilter==="all"||category===activeFilter;
+      var matchesText=!term||card.innerText.toLowerCase().indexOf(term)!==-1;
+      var show=matchesCategory&&matchesText;
+      card.hidden=!show;
+      if(show)visible++;
+    });
+    groups.forEach(function(group){
+      var groupCards=group.querySelectorAll(".guide-card:not([hidden])");
+      group.style.display=groupCards.length?"":"none";
+    });
+    empty.classList.toggle("show",visible===0);
+  }
+
+  filters.forEach(function(button){
+    button.addEventListener("click",function(){
+      activeFilter=button.getAttribute("data-filter");
+      filters.forEach(function(item){item.setAttribute("aria-pressed",item===button?"true":"false");});
+      applyFilters();
+    });
+  });
+  search.addEventListener("input",applyFilters);
+
+  var toggle=document.getElementById("menuToggle");
+  var nav=document.getElementById("mainNav");
+  toggle.addEventListener("click",function(){
+    var open=nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded",open?"true":"false");
+  });
+  nav.querySelectorAll("a").forEach(function(link){
+    link.addEventListener("click",function(){
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded","false");
+    });
+  });
+
+  var backTop=document.getElementById("backTop");
+  window.addEventListener("scroll",function(){
+    backTop.classList.toggle("show",window.scrollY>500);
+  },{passive:true});
+})();
+</script>
 </body>
 </html>
