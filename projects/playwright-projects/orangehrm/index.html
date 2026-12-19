@@ -32,11 +32,11 @@
     </div>
   </section>
 
-  <section class="stats" aria-label="Project summary">
-    <div class="stat"><strong>33</strong><span>Documented test cases</span></div>
-    <div class="stat"><strong>4</strong><span>Application modules</span></div>
-    <div class="stat"><strong>3</strong><span>Configured browser projects</span></div>
-    <div class="stat"><strong>POM</strong><span>Design pattern</span></div>
+  <section class="stats" aria-label="Latest full-suite execution summary">
+    <div class="stat"><strong style="color:var(--green)">28</strong><span>Passed in latest recorded run</span></div>
+    <div class="stat"><strong style="color:var(--red)">1</strong><span>Failed · L01 Login Page Availability</span></div>
+    <div class="stat"><strong style="color:var(--amber)">4</strong><span>Skipped intentionally</span></div>
+    <div class="stat"><strong>33</strong><span>Total documented test cases</span></div>
   </section>
 
   <div class="layout">
@@ -136,15 +136,18 @@ npx playwright test tests/myInfo.spec.js --project=chromium --workers=1</code></
       </section>
 
       <section class="card" id="status">
-        <div class="tag">07 · Execution transparency</div><h2>Known test status</h2>
-        <p class="sub">The repository README records the following results from a previously documented full Chromium run:</p>
+        <div class="tag">07 · Final recorded execution</div><h2>Full-suite result</h2>
+        <p class="sub">Recorded on <b>19 December 2026</b> · Browser: <b>Chromium</b> · Duration: <b>11.2 minutes</b></p>
         <div class="grid2">
-          <div class="mini"><h3 style="color:var(--green)">25 passed</h3><p>Reported in the documented full run.</p></div>
-          <div class="mini"><h3 style="color:var(--red)">4 failed</h3><p>Intermittent failures were noted.</p></div>
-          <div class="mini"><h3 style="color:var(--amber)">4 skipped</h3><p>Four Admin cases use <code>test.fixme</code>.</p></div>
-          <div class="mini"><h3>Focused re-runs</h3><p>README notes selected MI01 and R03 repeat runs passed individually.</p></div>
+          <div class="mini"><h3 style="color:var(--green)">28 passed</h3><p>These test cases passed in the full-suite run.</p></div>
+          <div class="mini"><h3 style="color:var(--red)">1 failed</h3><p><code>L01 – Verify Login Page Availability</code> was the only reported failure.</p></div>
+          <div class="mini"><h3 style="color:var(--amber)">4 skipped</h3><p>Four Admin cases are marked with <code>test.fixme</code> and were intentionally skipped.</p></div>
+          <div class="mini"><h3>33 total</h3><p>28 passed + 1 failed + 4 skipped.</p></div>
         </div>
-        <div class="note">These are historical results recorded in the project's README, not a live status or a guarantee of the latest run. The README says full-suite stability remains under investigation and the public demo application's state can change.</div>
+        <h3>Recorded execution command</h3>
+        <pre><code>npx playwright test --project=chromium --workers=1</code></pre>
+        <div class="note">This is the final recorded suite result for the current framework baseline. The suite is not fully green: L01 remains the one reported failure. The 28 passing tests and four intentional skips should be reported alongside it, not presented as a 100% pass. The application under test is a public demo environment, so its availability and data are outside this project's control.</div>
+        <p class="muted" style="font-size:13px">The result is an execution record for this date and environment, not a live status indicator. See the <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation#latest-recorded-full-suite-result" target="_blank" rel="noopener">source README</a> for the matching repository record.</p>
       </section>
 
       <section class="card" id="challenges">
