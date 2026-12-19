@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive JavaScript and TypeScript revision guide for QA automation engineers, with examples, edge cases, interview questions and quizzes.">
+<title>JavaScript + TypeScript | QA Automation Revision</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2b;--panel2:#18243a;--line:#2b3954;--text:#edf3ff;--muted:#a9b7cf;--blue:#83b6ff;--mint:#78dfb4;--amber:#ffd18c;--purple:#c7a5ff;--code:#080e1b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#1a2d4b 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.65 Inter,system-ui,Segoe UI,Arial,sans-serif}a{color:var(--blue)}button,input{font:inherit}.top{position:sticky;top:0;z-index:5;background:#0b1020ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.topin{max-width:1440px;margin:auto;padding:12px 20px;display:flex;gap:10px;align-items:center}.brand{font-weight:850;letter-spacing:.06em;margin-right:auto}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600}.search{width:min(390px,35vw);background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px}.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 11px;cursor:pointer}.layout{max-width:1440px;margin:auto;padding:22px;display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px}.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.side h3{margin:0 0 10px;font-size:15px}.side nav{display:grid;gap:3px}.side a{color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:7px;font-size:12px}.side a:hover{background:var(--panel2);color:var(--text)}.main{min-width:0}.hero,.card{background:linear-gradient(160deg,#15223a,#111a2c);border:1px solid var(--line);border-radius:17px;padding:22px;margin-bottom:16px}.hero{padding:30px}.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.12;letter-spacing:-.04em;margin:10px 0}.hero p,.muted{color:var(--muted)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.chip,.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--muted);font-size:11px}.tag.core{color:var(--mint);border-color:#285b4b}.tag.depth{color:var(--amber);border-color:#73552f}.card h2{margin:8px 0 10px;font-size:23px}.card h3{margin:20px 0 7px;font-size:17px}.card p,.card li{color:#cad5e7}.card strong{color:#fff}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mini{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px;color:var(--muted);font-size:13px}.mini b{display:block;color:var(--text);margin-bottom:5px}.callout{border-left:3px solid var(--blue);background:#13243a;padding:12px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#d6e4f8}.warn{border-left-color:var(--amber)}pre{position:relative;background:var(--code);border:1px solid #26334a;border-radius:11px;padding:15px;overflow:auto;color:#dce8ff;font:12.5px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}pre code{white-space:pre}.copy{position:absolute;right:8px;top:8px;background:#24344f;border:1px solid #3c5276;color:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:11px}table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px;vertical-align:top}th{color:#fff;background:#19263d}td{color:#c8d4e7}details{background:#121e31;border:1px solid var(--line);border-radius:10px;margin:9px 0;padding:11px 13px}summary{cursor:pointer;font-weight:700;color:#eaf2ff}details p{margin-bottom:3px}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.check{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px;color:#d5dfef;font-size:13px}.check input{accent-color:#65cda0;margin-right:7px}.quizq{padding:12px 0;border-bottom:1px solid var(--line)}.quizq label{display:block;color:#cbd7e8;font-size:13px;margin:5px 0}.quizq input{accent-color:#7eb6ff}.result{margin-top:12px;font-weight:800;color:var(--mint)}.footer{color:var(--muted);font-size:12px;text-align:center;padding:22px}@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none}.side nav{grid-template-columns:repeat(2,1fr)}.search{width:100%;order:3;flex-basis:100%}.topin{flex-wrap:wrap}.two{grid-template-columns:1fr}}@media(max-width:560px){.layout{padding:12px}.hero,.card{padding:17px}.checklist{grid-template-columns:1fr}.side nav{grid-template-columns:1fr}.topin{padding:10px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><div class="brand">QA AUTOMATION <small>LANGUAGE REVISION · JAVASCRIPT + TYPESCRIPT</small></div><input class="search" id="search" placeholder="Search concepts, examples, interview questions…"><button class="btn" onclick="document.body.classList.toggle('focus')">Focus</button><button class="btn" onclick="window.print()">Print / PDF</button></div></header>
+<div class="layout">
+<aside class="side"><h3>Revision map</h3><nav>
+<a href="#map">How the two languages fit</a><a href="#variables">Variables and types</a><a href="#coercion">Equality and coercion</a><a href="#control">Conditions and loops</a><a href="#functions">Functions and parameters</a><a href="#scope">Scope, hoisting and closures</a><a href="#arrays">Arrays and methods</a><a href="#objects">Objects and copying</a><a href="#classes">Classes and this</a><a href="#async">Promises and async/await</a><a href="#errors">Errors and JSON</a><a href="#modules">Modules and npm</a><a href="#ts-types">TypeScript types</a><a href="#ts-shapes">Interfaces and type aliases</a><a href="#ts-generics">Generics and narrowing</a><a href="#ts-classes">TypeScript classes</a><a href="#playwright">QA automation examples</a><a href="#interview">Interview questions</a><a href="#quiz">Knowledge check</a><a href="#checklist">Revision checklist</a></nav></aside>
+<main class="main">
+<section class="hero"><div class="eyebrow">Companion guide for Playwright automation</div><h1>JavaScript + TypeScript<br>Complete Revision</h1><p>Learn the language features that make browser and API automation readable, reliable and maintainable. Start with JavaScript, then see how TypeScript adds compile-time type checking and clearer contracts.</p><div class="chips"><span class="chip">Beginner → interview depth</span><span class="chip">ES6+</span><span class="chip">Async / await</span><span class="chip">Arrays & objects</span><span class="chip">Types & interfaces</span><span class="chip">Playwright examples</span></div><div class="callout">Important distinction: JavaScript is the runtime language used by Node.js and browsers. TypeScript adds a static type system and is transformed into JavaScript before execution. Type annotations do not provide runtime validation.</div></section>
+<section class="card" id="map"><span class="tag core">Foundation</span><h2>1. How JavaScript and TypeScript fit together</h2><div class="two"><div class="mini"><b>JavaScript (JS)</b>Dynamic language. Values have runtime types. Node.js runs JavaScript outside the browser, which is why Playwright tests can use Node APIs and environment variables.</div><div class="mini"><b>TypeScript (TS)</b>A superset of JavaScript syntax with compile-time type checking. A TypeScript compiler/toolchain transforms TS into JavaScript that runs in Node.js or a browser.</div></div><pre><button class="copy">Copy</button><code>// JavaScript file
+const username = "Admin";
+
+// TypeScript file
+const username: string = "Admin";
+
+// The type annotation is checked by TypeScript tooling;
+// it is not emitted as a runtime type check.</code></pre><p><strong>Java vs JavaScript:</strong> Similar names do not mean they are the same language. Java is typically compiled to JVM bytecode; JavaScript is executed by a JavaScript engine. TypeScript is also not Java.</p></section>
+<section class="card" id="variables"><span class="tag core">Foundation</span><h2>2. Variables, constants and primitive values</h2><table><tr><th>Keyword</th><th>Scope</th><th>Reassignment</th><th>Redeclaration in same scope</th></tr><tr><td><code>var</code></td><td>Function-scoped</td><td>Yes</td><td>Yes</td></tr><tr><td><code>let</code></td><td>Block-scoped</td><td>Yes</td><td>No</td></tr><tr><td><code>const</code></td><td>Block-scoped</td><td>No binding reassignment</td><td>No</td></tr></table><pre><button class="copy">Copy</button><code>let retryCount = 0;
+retryCount = retryCount + 1;
+
+const baseUrl = "https://example.test";
+const browsers = ["chromium", "firefox"];
+browsers.push("webkit"); // allowed: array contents can change
+// browsers = [];          // not allowed: const binding cannot be reassigned</code></pre><p>Common primitive types: <code>string</code>, <code>number</code>, <code>bigint</code>, <code>boolean</code>, <code>undefined</code>, <code>null</code>, and <code>symbol</code>. Objects, arrays and functions are reference values.</p><div class="callout warn"><strong>Interview trap:</strong> <code>const</code> does not make an object immutable. It prevents reassignment of the variable binding; properties of the object can still be changed unless you take additional steps.</div></section>
+<section class="card" id="coercion"><span class="tag depth">Interview depth</span><h2>3. Equality, truthiness and type coercion</h2><p><code>===</code> compares without converting types; <code>==</code> may coerce types before comparing. Prefer strict equality for predictable test code.</p><pre><button class="copy">Copy</button><code>console.log(5 == "5");   // true (coercion)
+console.log(5 === "5");  // false (different types)
+
+console.log(Boolean(""));       // false
+console.log(Boolean("false"));  // true: non-empty string
+console.log(Boolean(0));         // false
+console.log(Boolean([]));        // true: arrays are truthy
+console.log(Boolean({}));        // true: objects are truthy</code></pre><p><strong>Falsy values:</strong> <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, and <code>NaN</code>. Empty arrays and empty objects are truthy.</p><p><strong><code>||</code> vs <code>??</code>:</strong> <code>||</code> uses the right side for any falsy left value; <code>??</code> uses it only for <code>null</code> or <code>undefined</code>.</p><pre><button class="copy">Copy</button><code>const timeoutA = 0 || 5000;  // 5000
+const timeoutB = 0 ?? 5000;  // 0</code></pre></section>
+<section class="card" id="control"><span class="tag core">Foundation</span><h2>4. Conditional statements and loops</h2><pre><button class="copy">Copy</button><code>if (statusCode === 200) {
+  console.log("Request passed");
+} else if (statusCode >= 500) {
+  console.log("Server error");
+} else {
+  console.log("Unexpected response");
+}
+
+for (let i = 0; i < 3; i++) {
+  console.log(i);
+}
+
+for (const browser of ["chromium", "firefox"]) {
+  console.log(browser);
+}</code></pre><p>Use <code>for...of</code> for values in an iterable (arrays, strings). Use <code>for...in</code> for enumerable property keys; it is usually not the best choice for iterating array values.</p><div class="callout"><strong>QA example:</strong> Loop through a list of test data records. Keep each record independent so a failure in one data row is diagnosable.</div></section>
+<section class="card" id="functions"><span class="tag core">Foundation</span><h2>5. Functions, arrow functions and parameters</h2><pre><button class="copy">Copy</button><code>// Function declaration
+function add(a, b) {
+  return a + b;
+}
+
+// Function expression
+const multiply = function (a, b) {
+  return a * b;
+};
+
+// Arrow function
+const isSuccessful = status => status >= 200 && status < 300;
+
+// Default parameter + rest parameter
+function logResult(message = "Result", ...values) {
+  console.log(message, values);
+}</code></pre><p><strong>Arrow function detail:</strong> Arrow functions do not create their own <code>this</code> or <code>arguments</code> binding. They are useful for callbacks, but are not interchangeable with every regular method/function.</p><p><strong>Return:</strong> A function without an explicit return returns <code>undefined</code>.</p></section>
+<section class="card" id="scope"><span class="tag depth">Interview depth</span><h2>6. Scope, hoisting and closures</h2><div class="two"><div class="mini"><b>Scope</b>Where a variable can be accessed: global, function or block scope.</div><div class="mini"><b>Closure</b>A function retains access to variables from the lexical scope where it was created, even after that outer function has returned.</div></div><pre><button class="copy">Copy</button><code>function createCounter() {
+  let count = 0;
+  return function () {
+    count++;
+    return count;
+  };
+}
+
+const next = createCounter();
+console.log(next()); // 1
+console.log(next()); // 2</code></pre><p><strong>Hoisting:</strong> JavaScript processes declarations before executing a scope. <code>var</code> is hoisted and initialized to <code>undefined</code>; <code>let</code>/<code>const</code> are hoisted but cannot be accessed before initialization because of the temporal dead zone. Function declarations can generally be called before their position in the source.</p><div class="callout warn">Avoid explaining hoisting as “JavaScript moves all code to the top.” That is an oversimplification. Declarations are handled during scope creation; execution order still matters.</div></section>
+<section class="card" id="arrays"><span class="tag core">Foundation</span><h2>7. Arrays and high-value array methods</h2><pre><button class="copy">Copy</button><code>const prices = [100, 250, 400, 150];
+
+const expensive = prices.filter(price => price > 200);
+const withTax = prices.map(price => price * 1.18);
+const total = prices.reduce((sum, price) => sum + price, 0);
+const firstLarge = prices.find(price => price > 300);
+const hasFree = prices.some(price => price === 0);
+const allPositive = prices.every(price => price > 0);
+
+console.log(expensive, withTax, total, firstLarge, hasFree, allPositive);</code></pre><table><tr><th>Method</th><th>Returns</th><th>Use</th></tr><tr><td><code>map()</code></td><td>New array of transformed values</td><td>Convert response objects into names</td></tr><tr><td><code>filter()</code></td><td>New array of matching values</td><td>Keep failed test records</td></tr><tr><td><code>find()</code></td><td>First match or undefined</td><td>Find a user by ID</td></tr><tr><td><code>some()</code></td><td>Boolean</td><td>Check if any test failed</td></tr><tr><td><code>every()</code></td><td>Boolean</td><td>Check if all statuses passed</td></tr><tr><td><code>reduce()</code></td><td>Accumulated value</td><td>Calculate counts or totals</td></tr></table><p>Remember: <code>map</code>, <code>filter</code>, <code>slice</code> and <code>concat</code> return new arrays. Methods such as <code>push</code>, <code>pop</code>, <code>splice</code> mutate the original array.</p></section>
+<section class="card" id="objects"><span class="tag core">Foundation</span><h2>8. Objects, destructuring, spread and copying</h2><pre><button class="copy">Copy</button><code>const user = {
+  name: "Ronak",
+  role: "QA",
+  active: true
+};
+
+const { name, role } = user;             // destructuring
+const updatedUser = { ...user, active: false }; // shallow copy
+const scores = [10, 20, 30];
+const moreScores = [...scores, 40];       // spread
+
+function printUser({ name, role }) {
+  console.log(`${name} - ${role}`);
+}
+printUser(user);</code></pre><p><strong>Optional chaining:</strong> <code>user.profile?.email</code> safely returns undefined if an intermediate value is nullish. <strong>Shallow copy:</strong> spread copies only the first level; nested objects remain shared references.</p><pre><button class="copy">Copy</button><code>const original = { settings: { theme: "dark" } };
+const copy = { ...original };
+copy.settings.theme = "light";
+console.log(original.settings.theme); // "light"</code></pre></section>
+<section class="card" id="classes"><span class="tag core">Foundation</span><h2>9. Classes, constructors, this and inheritance</h2><pre><button class="copy">Copy</button><code>class LoginPage {
+  constructor(page) {
+    this.page = page;
+  }
+
+  async open(url) {
+    await this.page.goto(url);
+  }
+}
+
+class AdminLoginPage extends LoginPage {
+  constructor(page, section) {
+    super(page);
+    this.section = section;
+  }
+}
+
+// const pageObject = new LoginPage(page);</code></pre><p><code>constructor</code> runs during object creation. <code>this</code> refers to the current instance in a class method. A derived class calls <code>super()</code> before using <code>this</code> in its constructor.</p><p>JavaScript uses prototype-based inheritance under its class syntax. Classes are syntax built on top of prototypes, not the same runtime model as Java classes.</p></section>
+<section class="card" id="async"><span class="tag core">Essential for Playwright</span><h2>10. Promises, async/await and the event loop</h2><p>Browser operations, network requests and many Node.js APIs are asynchronous. A Promise represents a value that may be available later: pending, fulfilled or rejected.</p><pre><button class="copy">Copy</button><code>// Promise chain
+fetch("https://example.test/api/users")
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error(error));
+
+// Same idea using async/await
+async function getUsers() {
+  try {
+    const response = await fetch("https://example.test/api/users");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Could not load users", error);
+    throw error;
+  }
+}</code></pre><p><strong><code>async</code>:</strong> makes a function return a Promise. <strong><code>await</code>:</strong> pauses that async function until the Promise settles; it does not freeze the entire JavaScript runtime.</p><h3>Sequential vs parallel</h3><pre><button class="copy">Copy</button><code>// Sequential: second starts after first resolves
+const user = await getUser();
+const orders = await getOrders(user.id);
+
+// Parallel when tasks are independent
+const [users, products] = await Promise.all([
+  getUsers(),
+  getProducts()
+]);</code></pre><p><code>Promise.all()</code> rejects when one input rejects. <code>Promise.allSettled()</code> waits for all inputs and reports each fulfilled/rejected result. Use concurrency thoughtfully; do not overload a test environment or shared test data.</p><div class="callout warn"><strong>Common Playwright bug:</strong> forgetting <code>await</code> means you may pass a Promise to an assertion or read a value before the operation completes.</div></section>
+<section class="card" id="errors"><span class="tag core">Foundation</span><h2>11. Error handling and JSON</h2><pre><button class="copy">Copy</button><code>try {
+  const response = await fetch(url);
+  const body = await response.json();
+  console.log(body);
+} catch (error) {
+  console.error("Request or parsing failed", error);
+  throw error;
+}
+
+const jsonText = JSON.stringify({ name: "Admin" });
+const data = JSON.parse(jsonText);</code></pre><p><code>JSON.stringify()</code> converts a JavaScript value to JSON text. <code>JSON.parse()</code> parses JSON text into a JavaScript value and throws a SyntaxError for invalid JSON.</p><p>Do not swallow test errors by logging and continuing. Re-throw or fail the test deliberately when the test cannot safely continue.</p></section>
+<section class="card" id="modules"><span class="tag core">Foundation</span><h2>12. Modules, imports, exports and npm</h2><pre><button class="copy">Copy</button><code>// math.js
+export function add(a, b) {
+  return a + b;
+}
+export default class Calculator {}
+
+// app.js
+import Calculator, { add } from "./math.js";
+console.log(add(2, 3));
+const calc = new Calculator();</code></pre><p>Named exports are imported by their exported name (unless aliased). A module can have one default export. Node projects may use CommonJS (<code>require</code>/<code>module.exports</code>) or ES modules (<code>import</code>/<code>export</code>); understand the project's <code>package.json</code> and tool configuration.</p><p><strong>npm basics:</strong> <code>npm init</code> creates package metadata; <code>npm install</code> installs dependencies; <code>npm ci</code> installs from a lockfile reproducibly in CI.</p></section>
+<section class="card" id="ts-types"><span class="tag core">TypeScript foundation</span><h2>13. Type annotations, inference and common types</h2><pre><button class="copy">Copy</button><code>let username: string = "Admin";
+let retryCount: number = 2;
+let isActive: boolean = true;
+let tags: string[] = ["smoke", "login"];
+let pair: [string, number] = ["L01", 200];
+
+let inferred = "Chrome"; // inferred as string
+
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+function logMessage(message: string): void {
+  console.log(message);
+}</code></pre><p>TypeScript can infer many types. Explicit annotations are useful at boundaries, function contracts and shared data structures; avoid adding noisy annotations when inference is already clear.</p><table><tr><th>Type</th><th>Meaning</th><th>Interview note</th></tr><tr><td><code>any</code></td><td>Turns off most type checking for that value</td><td>Use sparingly; it weakens safety.</td></tr><tr><td><code>unknown</code></td><td>Any value, but requires narrowing before use</td><td>Safer than any.</td></tr><tr><td><code>void</code></td><td>Function has no meaningful return value</td><td>Common for side-effect functions.</td></tr><tr><td><code>never</code></td><td>Value that never occurs / function never completes normally</td><td>Useful for exhaustive checks.</td></tr><tr><td><code>null</code> / <code>undefined</code></td><td>Absence values</td><td>Strict null checks make handling explicit.</td></tr></table></section>
+<section class="card" id="ts-shapes"><span class="tag depth">Interview depth</span><h2>14. Type aliases, interfaces, optional and readonly properties</h2><pre><button class="copy">Copy</button><code>interface User {
+  id: number;
+  name: string;
+  email?: string;       // optional
+  readonly role: string;
+}
+
+type TestStatus = "passed" | "failed" | "skipped";
+type UserWithStatus = User & { status: TestStatus };
+
+const user: UserWithStatus = {
+  id: 1,
+  name: "Ronak",
+  role: "QA",
+  status: "passed"
+};</code></pre><table><tr><th>Interface</th><th>Type alias</th></tr><tr><td>Describes object shapes and class contracts.</td><td>Can name primitives, unions, tuples, intersections and object shapes.</td></tr><tr><td>Can be extended and declaration-merged.</td><td>Can compose using intersections; aliases do not declaration-merge.</td></tr><tr><td>Often preferred for public object contracts.</td><td>Useful for unions and complex type expressions.</td></tr></table><p>Both can describe object shapes. Neither exists as a runtime validation mechanism after compilation.</p></section>
+<section class="card" id="ts-generics"><span class="tag depth">Interview depth</span><h2>15. Union types, narrowing, type guards and generics</h2><pre><button class="copy">Copy</button><code>function printId(id: string | number): void {
+  if (typeof id === "string") {
+    console.log(id.toUpperCase());
+  } else {
+    console.log(id.toFixed(0));
+  }
+}
+
+function firstItem<T>(items: T[]): T | undefined {
+  return items[0];
+}
+
+const firstName = firstItem<string>(["Admin", "User"]);</code></pre><p><strong>Narrowing:</strong> refine a union using <code>typeof</code>, <code>in</code>, equality checks, discriminant properties or custom type guards.</p><p><strong>Generics:</strong> reusable code that preserves type information rather than falling back to <code>any</code>.</p><pre><button class="copy">Copy</button><code>type ApiResult<T> = {
+  status: number;
+  data: T;
+};
+
+type Product = { id: number; name: string };
+const result: ApiResult<Product[]> = {
+  status: 200,
+  data: [{ id: 1, name: "Keyboard" }]
+};</code></pre></section>
+<section class="card" id="ts-classes"><span class="tag core">TypeScript foundation</span><h2>16. Classes, access modifiers and implements</h2><pre><button class="copy">Copy</button><code>import type { Page, Locator } from "@playwright/test";
+
+interface LoginActions {
+  login(username: string, password: string): Promise<void>;
+}
+
+class LoginPage implements LoginActions {
+  private readonly username: Locator;
+  private readonly password: Locator;
+  private readonly loginButton: Locator;
+
+  constructor(private readonly page: Page) {
+    this.username = page.getByLabel("Username");
+    this.password = page.getByLabel("Password");
+    this.loginButton = page.getByRole("button", { name: "Login" });
+  }
+
+  async login(username: string, password: string): Promise<void> {
+    await this.username.fill(username);
+    await this.password.fill(password);
+    await this.loginButton.click();
+  }
+}</code></pre><p><code>public</code> is accessible from anywhere; <code>private</code> is restricted to the declaring class; <code>protected</code> is available in the class and subclasses. TypeScript's <code>readonly</code> prevents reassignment after initialization under type checking; it is not deep runtime immutability.</p></section>
+<section class="card" id="playwright"><span class="tag core">Apply to QA automation</span><h2>17. JavaScript / TypeScript patterns used in Playwright</h2><h3>JavaScript test</h3><pre><button class="copy">Copy</button><code>const { test, expect } = require("@playwright/test");
+
+test("valid login", async ({ page }) => {
+  await page.goto("https://example.test/login");
+  await page.getByLabel("Username").fill("Admin");
+  await page.getByLabel("Password").fill(process.env.TEST_PASSWORD);
+  await page.getByRole("button", { name: "Login" }).click();
+  await expect(page).toHaveURL(/dashboard/);
+});</code></pre><h3>TypeScript typed page object</h3><pre><button class="copy">Copy</button><code>import { Page, Locator } from "@playwright/test";
+
+export class SearchPage {
+  readonly searchBox: Locator;
+  readonly searchButton: Locator;
+
+  constructor(private readonly page: Page) {
+    this.searchBox = page.getByRole("textbox", { name: "Search" });
+    this.searchButton = page.getByRole("button", { name: "Search" });
+  }
+
+  async search(term: string): Promise<void> {
+    await this.searchBox.fill(term);
+    await this.searchButton.click();
+  }
+}</code></pre><div class="callout">Automation habit: use <code>await</code> for Playwright operations and web-first assertions. If independent actions truly can run together, consider <code>Promise.all()</code>; do not parallelize steps that depend on each other's state.</div></section>
+<section class="card" id="interview"><span class="tag depth">Interview preparation</span><h2>18. JavaScript + TypeScript interview questions and edge cases</h2>
+<details><summary>1. Difference between var, let and const?</summary><p><code>var</code> is function-scoped and can be redeclared. <code>let</code> and <code>const</code> are block-scoped and cannot be redeclared in the same scope. <code>const</code> prevents rebinding, not mutation of an object.</p></details>
+<details><summary>2. Difference between == and ===?</summary><p><code>==</code> performs coercion for some comparisons; <code>===</code> compares without coercion. Prefer <code>===</code> unless coercion is explicitly intended.</p></details>
+<details><summary>3. What is undefined vs null?</summary><p><code>undefined</code> often means a value has not been assigned or a property is absent. <code>null</code> is an intentional empty value. Both are nullish; use explicit checks when the distinction matters.</p></details>
+<details><summary>4. What is a closure?</summary><p>A function retaining access to its lexical environment. Useful for counters, factories, encapsulated state and callbacks.</p></details>
+<details><summary>5. What does async return?</summary><p>An async function always returns a Promise. Returning a plain value is equivalent to returning a fulfilled Promise with that value.</p></details>
+<details><summary>6. Does await block JavaScript?</summary><p>No. It suspends the current async function until the awaited Promise settles; other work can continue on the event loop.</p></details>
+<details><summary>7. Promise.all vs Promise.allSettled?</summary><p><code>Promise.all</code> rejects as soon as one input rejects. <code>Promise.allSettled</code> waits for every input and returns each outcome.</p></details>
+<details><summary>8. map vs forEach?</summary><p><code>map</code> returns a new transformed array. <code>forEach</code> executes a callback for side effects and returns undefined.</p></details>
+<details><summary>9. Shallow copy vs deep copy?</summary><p>A shallow copy duplicates only the top-level structure; nested references are shared. A deep copy recursively duplicates nested data, subject to supported types and cloning method.</p></details>
+<details><summary>10. What is TypeScript?</summary><p>A typed superset of JavaScript that adds static type checking and is transformed to JavaScript for execution.</p></details>
+<details><summary>11. interface vs type?</summary><p>Both describe object shapes. Interfaces support declaration merging and extension; type aliases can express unions, intersections, tuples and primitives.</p></details>
+<details><summary>12. any vs unknown?</summary><p><code>any</code> bypasses most checking. <code>unknown</code> requires validation or narrowing before operations, so it is safer for uncertain data.</p></details>
+<details><summary>13. Is a TypeScript type check a runtime check?</summary><p>No. Types are erased from emitted JavaScript. Validate external input (API payloads, files, environment variables) at runtime.</p></details>
+<details><summary>14. What happens if await is omitted in a Playwright test?</summary><p>The test may move on before the browser action finishes, and assertions may receive a Promise instead of the resolved value. Await asynchronous actions and assertions.</p></details>
+<details><summary>15. When would you use Promise.all in automation?</summary><p>For independent asynchronous work that can safely run concurrently, such as independent API reads. Do not use it for ordered UI interactions or shared mutable test data.</p></details>
+</section>
+<section class="card" id="quiz"><span class="tag core">Practice</span><h2>19. Quick knowledge check</h2><form id="quizForm">
+<div class="quizq"><b>1. Which keyword is block-scoped and reassignable?</b><label><input type="radio" name="q1" value="a"> var</label><label><input type="radio" name="q1" value="b"> let</label><label><input type="radio" name="q1" value="c"> const</label></div>
+<div class="quizq"><b>2. What does map() return?</b><label><input type="radio" name="q2" value="a"> Always a number</label><label><input type="radio" name="q2" value="b"> A new array</label><label><input type="radio" name="q2" value="c"> undefined</label></div>
+<div class="quizq"><b>3. What does an async function always return?</b><label><input type="radio" name="q3" value="a"> Promise</label><label><input type="radio" name="q3" value="b"> String</label><label><input type="radio" name="q3" value="c"> Boolean</label></div>
+<div class="quizq"><b>4. Which is safer than any for untrusted data?</b><label><input type="radio" name="q4" value="a"> never</label><label><input type="radio" name="q4" value="b"> unknown</label><label><input type="radio" name="q4" value="c"> void</label></div>
+<div class="quizq"><b>5. Do TypeScript interfaces exist at runtime?</b><label><input type="radio" name="q5" value="a"> Yes</label><label><input type="radio" name="q5" value="b"> No</label></div>
+<button class="btn" type="submit">Check answers</button><div class="result" id="quizResult" aria-live="polite"></div></form></section>
+<section class="card" id="checklist"><span class="tag core">Revision tracker</span><h2>20. Revision checklist</h2><p class="muted">Tick concepts after you can explain them and write a small example without copying.</p><div class="checklist" id="checks">
+<label class="check"><input type="checkbox"> var, let, const and scope</label><label class="check"><input type="checkbox"> Primitive values and coercion</label><label class="check"><input type="checkbox"> Functions, arrows and callbacks</label><label class="check"><input type="checkbox"> Closures and hoisting</label><label class="check"><input type="checkbox"> Array methods: map/filter/reduce</label><label class="check"><input type="checkbox"> Objects, spread and destructuring</label><label class="check"><input type="checkbox"> Classes, constructors and this</label><label class="check"><input type="checkbox"> Promise and async/await</label><label class="check"><input type="checkbox"> Modules, JSON and errors</label><label class="check"><input type="checkbox"> Type annotations and inference</label><label class="check"><input type="checkbox"> Union types and narrowing</label><label class="check"><input type="checkbox"> Interface vs type</label><label class="check"><input type="checkbox"> Generics and access modifiers</label><label class="check"><input type="checkbox"> Typed Playwright page object</label></div></section>
+<section class="card"><h2>Official references</h2><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" target="_blank" rel="noopener">MDN JavaScript Guide</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises" target="_blank" rel="noopener">MDN: Using Promises</a></li><li><a href="https://www.typescriptlang.org/docs/handbook/" target="_blank" rel="noopener">TypeScript Handbook</a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html" target="_blank" rel="noopener">TypeScript: Narrowing</a></li><li><a href="https://playwright.dev/docs/test-typescript" target="_blank" rel="noopener">Playwright: TypeScript</a></li></ul><p class="muted">Examples are for learning and revision. Match module syntax and TypeScript compiler settings to the actual project you are working in.</p></section>
+</main></div><footer class="footer">QA Automation Learning Hub · JavaScript + TypeScript revision</footer>
+<script>
+document.querySelectorAll('pre').forEach(pre=>{const b=pre.querySelector('.copy');if(b)b.addEventListener('click',async()=>{await navigator.clipboard.writeText(pre.querySelector('code').innerText);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)})});
+const search=document.getElementById('search');search.addEventListener('input',()=>{const q=search.value.toLowerCase();document.querySelectorAll('.card').forEach(card=>card.style.display=card.innerText.toLowerCase().includes(q)?'':'none')});
+document.getElementById('quizForm').addEventListener('submit',e=>{e.preventDefault();const answers={q1:'b',q2:'b',q3:'a',q4:'b',q5:'b'};let score=0;Object.entries(answers).forEach(([q,a])=>{if(document.querySelector(`input[name="${q}"]:checked`)?.value===a)score++});document.getElementById('quizResult').textContent=`You scored ${score} / 5. ${score===5?'Excellent!':score>=3?'Good progress — review the missed concepts.':'Revisit the foundations and try again.'}`});
+</script></body></html>
