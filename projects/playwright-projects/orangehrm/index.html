@@ -105,36 +105,24 @@
       </section>
 
       <section class="card" id="code-walkthrough">
-        <div class="tag">04 · Code walkthrough</div><h2>Inside the project</h2>
-        <p class="sub">A visual look at the actual workspace and implementation files captured during development. Select any image to open it at full size. The GitHub repository remains the source of truth for the current code.</p>
-        <div class="code-gallery">
-          <figure class="code-shot">
-            <a href="../../../assets/images/orangehrm/01-project-structure.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/01-project-structure.webp" loading="lazy" alt="VS Code Explorer showing the OrangeHRM Playwright automation project structure"></a>
-            <figcaption><b>Project structure</b>VS Code Explorer showing the framework folders, test data, page objects, utilities and configuration.</figcaption>
-          </figure>
-          <figure class="code-shot">
-            <a href="../../../assets/images/orangehrm/02-login-tests.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/02-login-tests.webp" loading="lazy" alt="Login Playwright test specification source code"></a>
-            <figcaption><b>Login test specification</b>Login smoke, regression and security-oriented scenarios in <code>tests/login.spec.js</code>. <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/tests/login.spec.js" target="_blank" rel="noopener">View source ↗</a></figcaption>
-          </figure>
-          <figure class="code-shot">
-            <a href="../../../assets/images/orangehrm/03-admin-page-object.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/03-admin-page-object.webp" loading="lazy" alt="AdminPage JavaScript page object source code"></a>
-            <figcaption><b>Admin page object</b>Reusable locators and actions for OrangeHRM user management in <code>pages/AdminPage.js</code>. <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/pages/AdminPage.js" target="_blank" rel="noopener">View source ↗</a></figcaption>
-          </figure>
-          <figure class="code-shot">
-            <a href="../../../assets/images/orangehrm/04-myinfo-page-object.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/04-myinfo-page-object.webp" loading="lazy" alt="MyInfoPage JavaScript page object source code"></a>
-            <figcaption><b>My Info page object</b>Page-level locators and reusable interactions for the My Info module in <code>pages/MyInfoPage.js</code>. <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/pages/MyInfoPage.js" target="_blank" rel="noopener">View source ↗</a></figcaption>
-          </figure>
-          <figure class="code-shot">
-            <a href="../../../assets/images/orangehrm/05-base-fixtures.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/05-base-fixtures.webp" loading="lazy" alt="Playwright custom fixture setup in baseFixture.js"></a>
-            <figcaption><b>Custom fixtures</b>Shared page-object fixtures, test-data setup and login workflow in <code>fixtures/baseFixture.js</code>. <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/fixtures/baseFixture.js" target="_blank" rel="noopener">View source ↗</a></figcaption>
-          </figure>
-          <figure class="code-shot">
-            <a href="../../../assets/images/orangehrm/08-jenkins-pipeline.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/08-jenkins-pipeline.webp" loading="lazy" alt="Jenkins pipeline definition for the OrangeHRM Playwright project"></a>
-            <figcaption><b>Jenkins pipeline</b>Pipeline stages for dependency installation, browser setup, test execution and report publishing, as defined in the repository's <code>Jenkinsfile</code>. <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/Jenkinsfile" target="_blank" rel="noopener">View source ↗</a></figcaption>
-          </figure>
-        </div>
-        <div class="note">These are development screenshots shared from the project workspace. They provide a visual walkthrough; use the linked GitHub files for the latest source version.</div>
-      </section>
+  <div class="tag">04 · Code walkthrough</div>
+  <h2>Inside the project</h2>
+  <p class="sub">A visual walkthrough of the actual OrangeHRM Playwright workspace, framework implementation and CI pipeline. Select an image to open the original capture at full size. Source links point to the project repository.</p>
+  <div class="code-gallery">
+    <figure class="code-shot"><a href="../../../assets/images/orangehrm/01-project-structure.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/01-project-structure.webp" loading="lazy" alt="OrangeHRM project folders and files in VS Code Explorer"></a><figcaption><b>Project structure</b>Folder layout showing page objects, fixtures, hooks, test data, utilities, reports and configuration.</figcaption></figure>
+    <figure class="code-shot"><a href="../../../assets/images/orangehrm/02-base-fixtures.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/02-base-fixtures.webp" loading="lazy" alt="Playwright custom fixtures in baseFixture.js"></a><figcaption><b>Custom fixtures</b>Shared page objects and reusable login/data fixtures. <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/fixtures/baseFixture.js" target="_blank" rel="noopener">View source ↗</a></figcaption></figure>
+    <figure class="code-shot"><a href="../../../assets/images/orangehrm/03-test-hooks.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/03-test-hooks.webp" loading="lazy" alt="Playwright before and after test hooks"></a><figcaption><b>Test hooks</b>Shared setup, navigation and failure-artifact handling. <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/hooks/hooks.js" target="_blank" rel="noopener">View source ↗</a></figcaption></figure>
+    <figure class="code-shot"><a href="../../../assets/images/orangehrm/04-admin-page-object.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/04-admin-page-object.webp" loading="lazy" alt="AdminPage page object locators and methods"></a><figcaption><b>Admin page object</b>Reusable locators and actions for OrangeHRM user management. <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/pages/AdminPage.js" target="_blank" rel="noopener">View source ↗</a></figcaption></figure>
+    <figure class="code-shot"><a href="../../../assets/images/orangehrm/05-login-page-object.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/05-login-page-object.webp" loading="lazy" alt="LoginPage page object navigation and readiness methods"></a><figcaption><b>Login page object</b>Login-page readiness, navigation and reusable interactions. <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/pages/LoginPage.js" target="_blank" rel="noopener">View source ↗</a></figcaption></figure>
+    <figure class="code-shot"><a href="../../../assets/images/orangehrm/06-admin-test-spec.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/06-admin-test-spec.webp" loading="lazy" alt="Admin module test specification in admin.spec.js"></a><figcaption><b>Admin test specification</b>Validation scenarios using page-object methods and data-driven test values. <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/tests/admin.spec.js" target="_blank" rel="noopener">View source ↗</a></figcaption></figure>
+    <figure class="code-shot"><a href="../../../assets/images/orangehrm/07-login-test-spec.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/07-login-test-spec.webp" loading="lazy" alt="Login module test specification in login.spec.js"></a><figcaption><b>Login test specification</b>Login validation scenarios including whitespace, password handling and invalid credentials. <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/tests/login.spec.js" target="_blank" rel="noopener">View source ↗</a></figcaption></figure>
+    <figure class="code-shot"><a href="../../../assets/images/orangehrm/08-login-test-data.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/08-login-test-data.webp" loading="lazy" alt="External JSON login test data"></a><figcaption><b>External test data</b>Login test inputs separated from test logic in <code>testdata/loginData.json</code>. <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/testdata/loginData.json" target="_blank" rel="noopener">View source ↗</a></figcaption></figure>
+    <figure class="code-shot"><a href="../../../assets/images/orangehrm/09-common-methods.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/09-common-methods.webp" loading="lazy" alt="Reusable Playwright helper methods"></a><figcaption><b>Common methods</b>Reusable Playwright action and assertion helpers. <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/utils/CommanMethods.js" target="_blank" rel="noopener">View source ↗</a></figcaption></figure>
+    <figure class="code-shot"><a href="../../../assets/images/orangehrm/10-jenkins-pipeline.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/10-jenkins-pipeline.webp" loading="lazy" alt="Jenkins pipeline for the Playwright project"></a><figcaption><b>Jenkins pipeline</b>CI stages for environment checks, dependency installation, browser setup and Playwright test execution. <a href="https://github.com/rnk1708/OrangeHRM-Playwright-Automation/blob/main/Jenkinsfile" target="_blank" rel="noopener">View source ↗</a></figcaption></figure>
+    <figure class="code-shot"><a href="../../../assets/images/orangehrm/11-allure-overview-multibrowser.webp" target="_blank" rel="noopener"><img src="../../../assets/images/orangehrm/11-allure-overview-multibrowser.webp" loading="lazy" alt="Allure overview showing a 99-test multi-browser report"></a><figcaption><b>Allure report — multi-browser snapshot</b>Captured report overview across Chromium, Firefox and WebKit (99 test cases). This is a separate multi-browser run, not the final agreed Chromium suite baseline of 28 passed, 1 failed and 4 skipped.</figcaption></figure>
+  </div>
+  <div class="note">Screenshots are preserved as the uploaded WebP originals. Use the linked GitHub files as the source of truth for current implementation details.</div>
+</section>
 
       <section class="card" id="implementation">
         <div class="tag">04 · Implementation details</div><h2>Key framework components</h2>
